@@ -1,0 +1,42 @@
+<svg width="520" height="520" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="accBg" cx="0.5" cy="0.45" r="0.65">
+      <stop offset="0%" stop-color="#272420"/>
+      <stop offset="100%" stop-color="#09090A"/>
+    </radialGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#242220"/>
+      <stop offset="100%" stop-color="#0E0D0C"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B8A994"/>
+      <stop offset="100%" stop-color="#5E5243"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="520" fill="url(#accBg)"/>
+  <!-- Layered dark leather straps -->
+  <rect x="65" y="120" width="390" height="52" rx="22" fill="url(#leather)" stroke="#35312D" stroke-width="2"/>
+  <rect x="50" y="185" width="420" height="56" rx="24" fill="#171615" stroke="#2F2B27" stroke-width="2"/>
+  <rect x="60" y="255" width="400" height="54" rx="24" fill="url(#leather)" stroke="#383430" stroke-width="2"/>
+  <!-- Beaded strand -->
+  <g fill="#2C231D" stroke="#4D3D33" stroke-width="1.5">
+    <circle cx="95" cy="348" r="18"/>
+    <circle cx="132" cy="356" r="18"/>
+    <circle cx="170" cy="361" r="18"/>
+    <circle cx="209" cy="364" r="18"/>
+    <circle cx="248" cy="365" r="18"/>
+    <circle cx="287" cy="364" r="18"/>
+    <circle cx="326" cy="361" r="18"/>
+    <circle cx="364" cy="356" r="18"/>
+    <circle cx="401" cy="348" r="18"/>
+  </g>
+  <!-- Metallic compass clasp emblem -->
+  <circle cx="240" cy="235" r="56" fill="none" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="240" cy="235" r="24" fill="#141312" stroke="url(#brass)" stroke-width="5"/>
+  <g stroke="url(#brass)" stroke-width="6" stroke-linecap="round">
+    <line x1="240" y1="162" x2="240" y2="308"/>
+    <line x1="167" y1="235" x2="313" y2="235"/>
+    <line x1="188" y1="183" x2="292" y2="287"/>
+    <line x1="292" y1="183" x2="188" y2="287"/>
+  </g>
+</svg>

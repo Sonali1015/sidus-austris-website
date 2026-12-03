@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-gold: #b59b76;
+  --color-brand-gold-hover: #c6ad89;
+  --color-brand-muted: #7e7c76;
+  --color-surface-card: #111111;
+  --color-surface-newsletter: #2a2720;
+  --color-surface-footer: #0c0d0e;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Hide scrollbars cleanly for horizontal showcase tracks while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

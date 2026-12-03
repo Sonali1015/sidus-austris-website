@@ -2,7 +2,9 @@ export interface CollectionWatch {
   id: string;
   name: string;
   image: string;
+  hoverImage?: string;
   alt: string;
+  hoverAlt?: string;
   href: string;
 }
 
@@ -11,6 +13,8 @@ export interface ExpressionWatch {
   indexLabel: string;
   name: string;
   image: string;
+  views?: string[];
+  backdropImage: string;
   alt: string;
   href: string;
 }
@@ -41,14 +45,14 @@ export const NAV_EXPLORE_LINKS: NavExploreItem[] = [
     label: "Outrider",
     cardTitle: "OUTRIDER",
     href: "#new-collection",
-    image: "/images/nav/explore-outrider.svg",
+    image: "/images/nav/explore-outrider.jpg",
     alt: "Outrider watch collection on dark stone",
   },
   {
     label: "Accessories",
     cardTitle: "ACCESSORIES",
     href: "#six-expressions",
-    image: "/images/nav/explore-accessories.svg",
+    image: "/images/nav/explore-accessories.png",
     alt: "Sidus Austris watch accessories and bracelets",
   },
 ];
@@ -68,36 +72,61 @@ export const NEW_COLLECTION_ITEMS: CollectionWatch[] = [
   {
     id: "midnight-meridian",
     name: "Midnight Meridian",
-    image: "/images/collection/midnight-meridian.svg",
-    alt: "Sidus Austris Midnight Meridian timepiece with black dial",
+    image: "/images/collection/midnight-meridian.jpg",
+    hoverImage: "/images/collection/midnight-meridian-hover.jpg",
+    alt: "Sidus Austris Midnight Meridian timepiece front view with black dial",
+    hoverAlt:
+      "Sidus Austris Midnight Meridian timepiece angled view showing stainless steel bracelet",
     href: "#six-expressions",
   },
   {
     id: "outback",
     name: "Outback",
-    image: "/images/collection/outback.svg",
-    alt: "Sidus Austris Outback timepiece with crimson red dial",
+    image: "/images/collection/outback.jpg",
+    hoverImage: "/images/collection/outback-hover.jpg",
+    alt: "Sidus Austris Outback timepiece front view with crimson red dial",
+    hoverAlt:
+      "Sidus Austris Outback timepiece angled view showing stainless steel bracelet",
     href: "#six-expressions",
   },
   {
     id: "southern-ocean",
     name: "Southern Ocean",
-    image: "/images/collection/southern-ocean.svg",
-    alt: "Sidus Austris Southern Ocean timepiece with cobalt blue dial",
+    image: "/images/collection/southern-ocean.jpg",
+    hoverImage: "/images/collection/southern-ocean-hover.jpg",
+    alt: "Sidus Austris Southern Ocean timepiece front view with cobalt blue dial",
+    hoverAlt:
+      "Sidus Austris Southern Ocean timepiece angled view showing stainless steel bracelet",
     href: "#six-expressions",
   },
   {
     id: "coastal-sand",
     name: "Coastal Sand",
-    image: "/images/collection/coastal-sand.svg",
-    alt: "Sidus Austris Coastal Sand timepiece with champagne sand dial",
+    image: "/images/collection/coastal-sand.jpg",
+    hoverImage: "/images/collection/coastal-sand-hover.jpg",
+    alt: "Sidus Austris Coastal Sand timepiece front view with champagne sand dial",
+    hoverAlt:
+      "Sidus Austris Coastal Sand timepiece angled view showing stainless steel bracelet",
     href: "#six-expressions",
   },
   {
-    id: "aurora-reef",
-    name: "Aurora Reef",
-    image: "/images/collection/aurora-reef.svg",
-    alt: "Sidus Austris Aurora Reef timepiece with deep teal dial",
+    id: "reef",
+    name: "Reef",
+    image: "/images/collection/reef.jpg",
+    hoverImage: "/images/collection/reef-hover.jpg",
+    alt: "Sidus Austris Reef timepiece front view with deep teal dial",
+    hoverAlt:
+      "Sidus Austris Reef timepiece angled view showing stainless steel bracelet",
+    href: "#six-expressions",
+  },
+  {
+    id: "Aurora",
+    name: "Aurora",
+    image: "/images/collection/alpine-frost.jpg",
+    hoverImage: "/images/collection/alpine-frost-hover.jpg",
+    alt: "Sidus Austris Aurora timepiece front view with purple aurora dial",
+    hoverAlt:
+      "Sidus Austris Aurora timepiece angled view showing stainless steel bracelet",
     href: "#six-expressions",
   },
 ];
@@ -107,7 +136,13 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     id: "southern-ocean",
     indexLabel: "01/06",
     name: "Southern Ocean",
-    image: "/images/six-expressions/watch-southern-ocean.svg",
+    image: "/images/six-expressions/watch-southern-ocean.png",
+    views: [
+      "/images/six-expressions/watch-southern-ocean.png",
+      "/images/six-expressions/watch-southern-ocean-left.png",
+      "/images/six-expressions/watch-southern-ocean-right.png",
+    ],
+    backdropImage: "/images/six-expressions/backdrop-southern-ocean.jpg",
     alt: "Southern Ocean timepiece cutout",
     href: "#new-collection",
   },
@@ -115,40 +150,65 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     id: "midnight-meridian",
     indexLabel: "02/06",
     name: "Midnight Meridian",
-    image: "/images/six-expressions/watch-midnight-meridian.svg",
-    alt: "Midnight Meridian timepiece cutout",
+    image: "/images/collection/midnight-meridian.jpg",
+    views: [
+      "/images/collection/midnight-meridian.jpg",
+      "/images/collection/midnight-meridian-hover.jpg",
+    ],
+    backdropImage: "/images/collection/midnight-meridian.jpg",
+    alt: "Midnight Meridian timepiece",
     href: "#new-collection",
   },
   {
     id: "outback",
     indexLabel: "03/06",
     name: "Outback",
-    image: "/images/six-expressions/watch-outback.svg",
-    alt: "Outback timepiece cutout",
+    image: "/images/collection/outback.jpg",
+    views: [
+      "/images/collection/outback.jpg",
+      "/images/collection/outback-hover.jpg",
+    ],
+    backdropImage: "/images/collection/outback.jpg",
+    alt: "Outback timepiece",
     href: "#new-collection",
   },
   {
     id: "coastal-sand",
     indexLabel: "04/06",
     name: "Coastal Sand",
-    image: "/images/six-expressions/watch-coastal-sand.svg",
-    alt: "Coastal Sand timepiece cutout",
+    image: "/images/collection/coastal-sand.jpg",
+    views: [
+      "/images/collection/coastal-sand.jpg",
+      "/images/collection/coastal-sand-hover.jpg",
+    ],
+    backdropImage: "/images/collection/coastal-sand.jpg",
+    alt: "Coastal Sand timepiece",
     href: "#new-collection",
   },
   {
     id: "aurora-reef",
     indexLabel: "05/06",
     name: "Aurora Reef",
-    image: "/images/six-expressions/watch-aurora-reef.svg",
-    alt: "Aurora Reef timepiece cutout",
+    image: "/images/collection/aurora-reef.jpg",
+    views: [
+      "/images/collection/aurora-reef.jpg",
+      "/images/collection/aurora-reef-hover.jpg",
+    ],
+    backdropImage: "/images/collection/aurora-reef.jpg",
+    alt: "Aurora Reef timepiece",
     href: "#new-collection",
   },
   {
-    id: "alpine-frost",
+    id: "aurora",
     indexLabel: "06/06",
-    name: "Alpine Frost",
-    image: "/images/six-expressions/watch-alpine-frost.svg",
-    alt: "Alpine Frost timepiece cutout",
+    name: "Aurora",
+    image: "/images/collection/alpine-frost.jpg",
+    views: [
+      "/images/collection/alpine-frost.jpg",
+      "/images/collection/alpine-frost-hover.jpg",
+    ],
+    backdropImage: "/images/collection/alpine-frost.jpg",
+    alt: "Aurora timepiece",
     href: "#new-collection",
   },
 ];

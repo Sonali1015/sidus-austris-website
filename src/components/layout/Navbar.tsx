@@ -1,8 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Search, ShoppingBag, User } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Search,
+  ShoppingBag,
+  User,
+} from "lucide-react";
 import {
   CURRENCIES,
   NAV_EXPLORE_LINKS,
@@ -12,8 +19,65 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 
 type OpenMenu = "explore" | "support" | "currency" | null;
 
+interface NavArrowLinkListProps {
+  eyebrow: string;
+  links: { label: string; href: string }[];
+  listClassName: string;
+  hoveredItem?: string | null;
+  onHoverItem?: (label: string | null) => void;
+  onSelect: () => void;
+}
+
+function NavArrowLinkList({
+  eyebrow,
+  links,
+  listClassName,
+  hoveredItem = null,
+  onHoverItem,
+  onSelect,
+}: NavArrowLinkListProps) {
+  return (
+    <>
+      <p className="font-sans text-[12.5px] font-normal uppercase tracking-[0.06em] text-[#7E7C76]">
+        {eyebrow}
+      </p>
+      <ul className={`flex flex-col ${listClassName}`}>
+        {links.map((item) => {
+          const isHighlighted = hoveredItem === item.label;
+          return (
+            <li key={item.label}>
+              <Link
+                href={item.href}
+                onClick={onSelect}
+                onMouseEnter={() => onHoverItem?.(item.label)}
+                onMouseLeave={() => onHoverItem?.(null)}
+                onFocus={() => onHoverItem?.(item.label)}
+                onBlur={() => onHoverItem?.(null)}
+                className={`group flex items-center justify-between font-sans text-[15px] font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76] ${
+                  isHighlighted ? "text-white" : "text-white/90 hover:text-white"
+                }`}
+              >
+                <span>{item.label}</span>
+                <ArrowRight
+                  className={`h-4 w-4 stroke-[1.5] text-white/85 transition-transform duration-200 ${
+                    isHighlighted
+                      ? "translate-x-1 text-white"
+                      : "group-hover:translate-x-1 group-hover:text-white"
+                  }`}
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
 export function Navbar() {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
+  const [hoveredExplore, setHoveredExplore] = useState<string | null>(null);
   const [currency, setCurrency] = useState<(typeof CURRENCIES)[number]>("CAD/$");
   const navRef = useRef<HTMLElement>(null);
 
@@ -21,12 +85,14 @@ export function Navbar() {
     function handleOutsideClick(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setOpenMenu(null);
+        setHoveredExplore(null);
       }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setOpenMenu(null);
+        setHoveredExplore(null);
       }
     }
 
@@ -39,28 +105,35 @@ export function Navbar() {
   }, []);
 
   const toggleMenu = (menu: Exclude<OpenMenu, null>) => {
+    setHoveredExplore(null);
     setOpenMenu((prev) => (prev === menu ? null : menu));
+  };
+
+  const closeMenus = () => {
+    setOpenMenu(null);
+    setHoveredExplore(null);
   };
 
   return (
     <header
       ref={navRef}
-      className="relative z-30 flex h-[74px] w-full items-stretch bg-black  border-white/10"
+      className="relative z-30 flex h-[88px] w-full items-stretch bg-black border-white/10"
     >
       {/* Left Black Navigation Area */}
-      <div className="flex flex-1 items-center gap-12 pl-10 pr-6 lg:pl-22 lg:pr-20">
+      <div className="flex flex-1 items-center gap-12 pl-10 pr-6 lg:gap-14 lg:pl-22 lg:pr-20">
         <BrandLogo variant="header" />
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-8"
+          className="hidden md:flex h-full items-center gap-8"
         >
-          {/* Explore Dropdown */}
-          <div className="relative">
+          {/* Explore Dropdown Trigger */}
+          <div>
             <button
               type="button"
               aria-expanded={openMenu === "explore"}
-              aria-haspopup="menu"
+              aria-controls="explore-mega-menu"
+              aria-haspopup="true"
               onClick={() => toggleMenu("explore")}
               className="inline-flex items-center gap-1.5 font-sans text-[16px] font-semibold uppercase tracking-[0.04em] text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b89f7a] cursor-pointer"
             >
@@ -71,24 +144,6 @@ export function Navbar() {
                 aria-hidden="true"
               />
             </button>
-            {openMenu === "explore" && (
-              <div
-                role="menu"
-                className="absolute left-0 top-full mt-5 w-48 border border-white/15 bg-[#0C0D0E]/95 py-2 backdrop-blur-md shadow-xl"
-              >
-                {NAV_EXPLORE_LINKS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    role="menuitem"
-                    onClick={() => setOpenMenu(null)}
-                    className="block px-4 py-2 font-sans text-[14px] font-medium text-white/85 transition-colors hover:bg-white/5 hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* Our Story */}
@@ -100,11 +155,12 @@ export function Navbar() {
           </Link>
 
           {/* Support Dropdown */}
-          <div className="relative">
+          <div className="relative flex h-full items-center">
             <button
               type="button"
               aria-expanded={openMenu === "support"}
-              aria-haspopup="menu"
+              aria-controls="support-menu"
+              aria-haspopup="true"
               onClick={() => toggleMenu("support")}
               className="inline-flex items-center gap-1.5 font-sans text-[16px] font-semibold uppercase tracking-[0.04em] text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b89f7a] cursor-pointer"
             >
@@ -115,22 +171,20 @@ export function Navbar() {
                 aria-hidden="true"
               />
             </button>
+
             {openMenu === "support" && (
               <div
-                role="menu"
-                className="absolute left-0 top-full mt-5 w-48 border border-white/15 bg-[#0C0D0E]/95 py-2 backdrop-blur-md shadow-xl"
+                id="support-menu"
+                role="region"
+                aria-label="Support links"
+                className="absolute top-full -left-8 z-40 w-[320px] bg-black px-8 py-10 shadow-[0_24px_60px_rgba(0,0,0,0.65)] lg:-left-11 lg:w-[358px] lg:px-11 lg:py-12"
               >
-                {NAV_SUPPORT_LINKS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    role="menuitem"
-                    onClick={() => setOpenMenu(null)}
-                    className="block px-4 py-2 font-sans text-[14px] font-medium text-white/85 transition-colors hover:bg-white/5 hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                <NavArrowLinkList
+                  eyebrow="SUPPORT"
+                  links={NAV_SUPPORT_LINKS}
+                  listClassName="mt-8 gap-5"
+                  onSelect={closeMenus}
+                />
               </div>
             )}
           </div>
@@ -226,6 +280,70 @@ export function Navbar() {
           </div>
         </div>
       </div>
+
+      {/* Explore Mega-Menu Panel */}
+      {openMenu === "explore" && (
+        <div
+          id="explore-mega-menu"
+          role="region"
+          aria-label="Explore collections"
+          className="absolute top-full left-10 right-10 z-40 hidden bg-black px-8 py-12 shadow-[0_24px_60px_rgba(0,0,0,0.65)] md:block lg:left-[248px] lg:right-auto lg:w-[min(960px,calc(100vw-288px))] lg:px-11 lg:py-15"
+        >
+          <div className="flex items-stretch gap-10 lg:gap-16">
+            {/* Left Navigation Column */}
+            <div className="flex w-[220px] shrink-0 flex-col lg:w-[270px]">
+              <NavArrowLinkList
+                eyebrow="EXPLORE"
+                links={NAV_EXPLORE_LINKS}
+                listClassName="mt-12 gap-7"
+                hoveredItem={hoveredExplore}
+                onHoverItem={setHoveredExplore}
+                onSelect={closeMenus}
+              />
+            </div>
+
+            {/* Right Visual Showcase Cards */}
+            <div className="grid flex-1 grid-cols-2 gap-5 lg:gap-7">
+              {NAV_EXPLORE_LINKS.map((item) => {
+                const isHighlighted = hoveredExplore === item.label;
+                return (
+                  <Link
+                    key={item.cardTitle}
+                    href={item.href}
+                    onClick={closeMenus}
+                    onMouseEnter={() => setHoveredExplore(item.label)}
+                    onMouseLeave={() => setHoveredExplore(null)}
+                    className="group relative aspect-square w-full overflow-hidden bg-[#0B0C0E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76]"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 1024px) 280px, 220px"
+                      className={`object-cover transition-transform duration-500 ease-out ${
+                        isHighlighted
+                          ? "scale-[1.03]"
+                          : "group-hover:scale-[1.03]"
+                      }`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className={`absolute inset-0 transition-colors duration-300 ${
+                        isHighlighted
+                          ? "bg-black/20"
+                          : "bg-black/30 group-hover:bg-black/20"
+                      }`}
+                    />
+                    <span className="relative z-10 flex h-full w-full items-center justify-center px-4 text-center font-sans text-[15px] font-semibold uppercase tracking-[0.06em] text-white">
+                      {item.cardTitle}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

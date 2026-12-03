@@ -19,10 +19,10 @@ export function BrandLogo({ variant = "header", href = "/" }: BrandLogoProps) {
         <Image
           src="/icons/sidus-austris-logo.png"
           alt="Sidus Austris"
-          width={116}
-          height={50}
+          width={180}
+          height={78}
           priority
-          className="h-[46px] w-auto object-contain"
+          className="h-[56px] w-auto object-contain lg:h-[64px]"
         />
       </Link>
     );

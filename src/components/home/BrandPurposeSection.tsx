@@ -24,7 +24,7 @@ export function BrandPurposeSection() {
               <span className="text-white">
                 BENEATH THE SOUTHERN SKY, EVERY STAR TELLS A STORY.
               </span>{" "}
-              <span className="text-[#7E7C76]">
+              <span className="text-brand-muted">
                 INSPIRED BY ENDLESS, VAST,
               </span>
             </p>

@@ -53,7 +53,7 @@ Before concluding any code change, run `npm run lint` and `npx tsc --noEmit` (or
 ```text
 public/
 ├── icons/                  # Brand marks and hero star icon
-└── images/                 # Static imagery (hero, nav, etc.)
+└── images/                 # Static imagery (hero, nav, collection, night-glow, six-expressions)
 src/
 ├── app/
 │   ├── globals.css         # Tailwind v4 import, @theme inline tokens, base styles, .no-scrollbar
@@ -75,6 +75,7 @@ src/
 │   └── ui/                 # Reusable primitives
 │       ├── ArrowCircleButton.tsx
 │       ├── BrandLogo.tsx
+│       ├── CollectionWatchCard.tsx
 │       └── Container.tsx
 └── data/
     └── home.ts             # Typed content arrays, nav/footer links, currencies, watches, testimonials
@@ -98,7 +99,7 @@ src/
 
 4. **Visual & Code Styling**
    - Follow [STYLE.md](./STYLE.md) for all color tokens, typography scales, container widths, section spacing, interactive states, and component naming/export conventions.
-   - Prefer `@theme inline` tokens and Tailwind CSS v4 utilities over ad-hoc CSS files.
+   - Prefer `@theme inline` Tailwind utilities (`bg-brand-gold`, `hover:bg-brand-gold-hover`, `text-brand-muted`, `bg-surface-card`, `bg-surface-newsletter`, `bg-surface-footer`, `outline-brand-gold`) over hardcoded hex values or ad-hoc CSS files.
 
 5. **Accessibility & Media**
    - Preserve semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) and heading hierarchy (`h1` in `HeroSection`, `h2` per major section).

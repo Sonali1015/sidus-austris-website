@@ -128,9 +128,9 @@ For horizontal scroll rails (`NewCollectionSection`, `TestimonialsSection`) that
 ## 5. Interactive Controls, Surfaces & Motion
 
 - **Shape Language:**
-  - Circular CTAs and pill forms: `rounded-full` (`ArrowCircleButton` is `h-[62px] w-[62px]`, newsletter submit is `h-9 w-9`).
-  - Testimonial cards & expression tab thumbnails: `rounded-xl`.
-  - Collection showcase cards & dropdown panels: sharp rectangular corners (`0px` radius).
+  - Circular CTAs and pill forms: `rounded-full` (`ArrowCircleButton` supports `size="default"` at `62×62` and `size="lg"` at `90×90` with a `49×49` icon; newsletter submit is `h-9 w-9`).
+  - Testimonial cards & expression tab thumbnails: `rounded-xl` (`108×108` on desktop for Six Expressions).
+  - Collection showcase cards (`CollectionWatchCard` at `491×551` on desktop, `32px` `font-serif` `font-medium` title, 2-image hover crossfade) & mega-menu panels: sharp rectangular corners (`0px` radius).
 - **Icons (`lucide-react`):**
   - Standard stroke width: `stroke-[1.75]` (`Search`, `User`, `ShoppingBag`, `ArrowUpRight`, `ArrowRight`).
   - Caret stroke width: `stroke-[2.25]` (`ChevronDown`).

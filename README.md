@@ -15,9 +15,18 @@ Frontend codebase for the Sidus Austris static website.
 ## Project Structure
 
 ```text
-├── public/               # Static assets
+├── public/
+│   ├── icons/            # Brand marks and icons
+│   └── images/           # Static imagery (hero, nav, collection, night-glow, six-expressions)
 ├── src/
-│   └── app/              # Next.js App Router pages, layout, and global styles
+│   ├── app/              # Next.js App Router pages, layout, and global styles
+│   ├── components/
+│   │   ├── home/         # Homepage section components
+│   │   ├── layout/       # Global Navbar and Footer
+│   │   └── ui/           # Reusable UI primitives (Container, ArrowCircleButton, BrandLogo, CollectionWatchCard)
+│   └── data/             # Typed content and navigation data (home.ts)
+├── AGENTS.md             # AI agent & engineering conventions
+├── STYLE.md              # Design system & code style guide
 ├── eslint.config.mjs     # ESLint configuration
 ├── next.config.ts        # Next.js configuration
 ├── package.json          # Dependencies and npm scripts

@@ -7,12 +7,12 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="bg-black py-28 lg:py-32"
+      className="bg-black pt-48 pb-28 lg:pb-28"
     >
       <Container>
         <h2
           id="testimonials-heading"
-          className="mx-auto mb-20 max-w-[540px] text-center font-serif text-[32px] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white lg:text-[36px]"
+          className="mx-auto mb-20 max-w-[680px] text-center font-serif text-[40px] font-semibold uppercase leading-[52px] tracking-[0.02em] text-white"
         >
           TRUSTED BY BUSINESSES
           <br />
@@ -26,11 +26,11 @@ export function TestimonialsSection() {
           <div>
             <span
               aria-hidden="true"
-              className="block font-serif text-[44px] leading-none text-white/75"
+              className="block font-serif text-[56px] leading-none text-white/75"
             >
               &ldquo;
             </span>
-            <p className="mt-2 font-serif text-[26px] font-medium leading-[1.2] text-white">
+            <p className="mt-2 font-serif text-[32px] font-medium leading-[40px] text-white">
               What Our
               <br />
               Customers are
@@ -39,7 +39,7 @@ export function TestimonialsSection() {
             </p>
           </div>
 
-          <p className="mt-8 text-[12px] font-light leading-[1.6] text-white/60 lg:mt-0">
+          <p className="mt-8 text-[14px] font-light leading-[1.6] text-white/70 lg:mt-0">
             Real Experiences.
             <br />
             Proven Results.
@@ -56,7 +56,7 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((item) => (
             <article
               key={item.id}
-              className="flex min-h-[330px] w-[340px] shrink-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111111] p-7 lg:w-[360px]"
+              className="flex h-[439px] w-[377px] shrink-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111111] p-7"
             >
               <div>
                 <span
@@ -65,7 +65,7 @@ export function TestimonialsSection() {
                 >
                   &ldquo;
                 </span>
-                <p className="mt-3 text-[11.5px] font-light leading-[1.7] text-white/75">
+                <p className="mt-3 text-[14px] font-normal leading-[28px] text-white/75">
                   {item.quote}
                 </p>
               </div>
@@ -73,7 +73,7 @@ export function TestimonialsSection() {
               <div className="mt-7 flex items-center gap-3">
                 <Image
                   src={item.avatar}
-                  alt={item.author}
+                  alt={`Illustrated avatar for ${item.author}`}
                   width={36}
                   height={36}
                   className="h-9 w-9 rounded-full object-cover"

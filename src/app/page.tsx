@@ -4,7 +4,6 @@ import { BrandPurposeSection } from "@/components/home/BrandPurposeSection";
 import { ClosingStatementSection } from "@/components/home/ClosingStatementSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { NewCollectionSection } from "@/components/home/NewCollectionSection";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { NightGlowSection } from "@/components/home/NightGlowSection";
 import { SixExpressionsSection } from "@/components/home/SixExpressionsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
@@ -21,7 +20,6 @@ export default function HomePage() {
         <SixExpressionsSection />
         <TestimonialsSection />
         <ClosingStatementSection />
-        <NewsletterSection />
       </main>
       <Footer />
     </div>

@@ -1,6 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { BrandPurposeSection } from "@/components/home/BrandPurposeSection";
+import { CaseDesignSection } from "@/components/home/CaseDesignSection";
 import { ClosingStatementSection } from "@/components/home/ClosingStatementSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { NewCollectionSection } from "@/components/home/NewCollectionSection";
@@ -15,11 +16,13 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <BrandPurposeSection />
-        <NewCollectionSection />
-        <NightGlowSection />
         <SixExpressionsSection />
-        <TestimonialsSection />
+        {/* <NewCollectionSection /> */}
+        <NightGlowSection />
         <ClosingStatementSection />
+        <CaseDesignSection />
+        <TestimonialsSection />
+
       </main>
       <Footer />
     </div>

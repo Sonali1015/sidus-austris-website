@@ -10,7 +10,7 @@ export function NightGlowSection() {
   return (
     <section
       id="night-glow"
-      className="bg-black py-28 lg:py-36"
+      className="bg-black pt-36 pb-28 lg:pt-48 lg:pb-20"
       aria-labelledby="night-glow-heading"
     >
       <Container>

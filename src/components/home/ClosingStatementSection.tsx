@@ -6,7 +6,7 @@ export function ClosingStatementSection() {
     <section aria-label="Brand statement" className="bg-black py-24 lg:py-28">
       <Container>
         <div className="mx-auto max-w-[1140px] text-center">
-          <p className="font-serif text-40px] font-semibold uppercase leading-[1.2] tracking-[0.01em] lg:text-[38px]">
+          <p className="font-serif text-40px] font-semibold uppercase leading-[1.2] tracking-[0.01em] lg:text-[40px]">
             <span className="text-white">
               FROM THE QUIET DEPTHS OF THE SOUTHERN OCEAN TO THE ENDLESS SKIES
               ABOVE, EVERY
@@ -20,8 +20,10 @@ export function ClosingStatementSection() {
             <ArrowCircleButton
               href="#new-collection"
               label="Discover Sidus Austris collection"
+              size="lg"
             />
           </div>
+
 
           <p className="mt-10 text-[16px] font-light text-white/75">
             Set By The Southern Sky. Built For Every Horizon.

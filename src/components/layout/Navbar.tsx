@@ -148,7 +148,7 @@ export function Navbar() {
 
           {/* Our Story */}
           <Link
-            href="#brand-purpose"
+            href="/about"
             className="font-sans text-[16px] font-semibold uppercase tracking-[0.04em] text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b89f7a]"
           >
             OUR STORY

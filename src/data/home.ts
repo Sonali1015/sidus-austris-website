@@ -144,7 +144,7 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     ],
     backdropImage: "/images/six-expressions/backdrop-southern-ocean.jpg",
     alt: "Southern Ocean timepiece cutout",
-    href: "#new-collection",
+    href: "/products/southern-ocean",
   },
   {
     id: "midnight-meridian",
@@ -158,7 +158,7 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     ],
     backdropImage: "/images/six-expressions/backdrop-midnight-meridian.jpg",
     alt: "Midnight Meridian timepiece cutout",
-    href: "#new-collection",
+    href: "/products/midnight-meridian",
   },
   {
     id: "outback",
@@ -172,7 +172,7 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     ],
     backdropImage: "/images/six-expressions/backdrop-outback.jpg",
     alt: "Outback timepiece cutout",
-    href: "#new-collection",
+    href: "/products/outback",
   },
   {
     id: "coastal-sand",
@@ -186,7 +186,7 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     ],
     backdropImage: "/images/six-expressions/backdrop-coastal-sand.jpg",
     alt: "Coastal Sand timepiece cutout",
-    href: "#new-collection",
+    href: "/products/coastal-sand",
   },
   {
     id: "reef",
@@ -200,7 +200,7 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     ],
     backdropImage: "/images/six-expressions/backdrop-reef.jpg",
     alt: "Reef timepiece cutout",
-    href: "#new-collection",
+    href: "/products/reef",
   },
   {
     id: "aurora",
@@ -214,7 +214,7 @@ export const SIX_EXPRESSIONS: ExpressionWatch[] = [
     ],
     backdropImage: "/images/six-expressions/backdrop-aurora.jpg",
     alt: "Aurora timepiece cutout",
-    href: "#new-collection",
+    href: "/products/aurora",
   },
 ];
 

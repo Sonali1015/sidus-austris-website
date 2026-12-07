@@ -159,6 +159,7 @@ export function SixExpressionsSection() {
             <div className="self-end">
               <ArrowCircleButton
                 href={activeWatch.href}
+                size="lg"
                 label={`View ${activeWatch.name}`}
               />
             </div>

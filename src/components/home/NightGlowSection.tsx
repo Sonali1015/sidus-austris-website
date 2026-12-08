@@ -5,23 +5,29 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 
 export function NightGlowSection() {
-  const [isNight, setIsNight] = useState(true);
+  const [isNight, setIsNight] = useState(false);
 
   return (
     <section
       id="night-glow"
-      className="bg-black pt-36 pb-28 lg:pt-48 lg:pb-20"
+      className={`${isNight ? "bg-white" : "bg-black"} pt-36 pb-28 transition-colors duration-700 ease-in-out motion-reduce:transition-none lg:pt-48 lg:pb-20`}
       aria-labelledby="night-glow-heading"
     >
       <Container>
         <div className="mx-auto max-w-[720px] text-center">
           <h2
             id="night-glow-heading"
-            className="font-serif text-[40px] font-semibold uppercase  text-white lg:text-[40px]"
+            className={`font-serif text-[40px] font-semibold uppercase transition-colors duration-700 ease-in-out motion-reduce:transition-none lg:text-[40px] ${
+              isNight ? "text-neutral-900" : "text-white"
+            }`}
           >
             A GLOW THAT GUIDES THE NIGHT
           </h2>
-          <p className="mx-auto mt-3 max-w-[480px] text-[16px] font-light leading-[1.65] text-white/70">
+          <p
+            className={`mx-auto mt-3 max-w-[480px] text-[16px] font-light leading-[1.65] transition-colors duration-700 ease-in-out motion-reduce:transition-none ${
+              isNight ? "text-neutral-700" : "text-white/70"
+            }`}
+          >
             Designed To Shine In The Darkness, Its Night Glow Keeps You
             Connected To Time, Wherever Your Journey Takes You.
           </p>
@@ -37,13 +43,24 @@ export function NightGlowSection() {
                 alt="Left angled profile showing luminous watch indices"
                 fill
                 sizes="(min-width: 1024px) 285px, 25vw"
-                className="object-contain"
+                className={`object-contain transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                  isNight ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <Image
+                src="/images/night-glow/outrider-angle-right.png"
+                alt="Left angled view of the silver Outrider watch"
+                fill
+                sizes="(min-width: 1024px) 285px, 25vw"
+                className={`object-contain scale-x-[0.77] scale-y-[0.86] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                  isNight ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
 
             {/* Center Watch (666 x 730 on desktop) with Night / Daylight Toggle */}
             <div
-              className={`relative h-[340px] w-[310px] shrink-0 overflow-hidden transition-colors duration-300 sm:h-[480px] sm:w-[438px] lg:h-[730px] lg:w-[666px] ${isNight ? "bg-black" : "rounded-2xl bg-white"
+              className={`relative h-[340px] w-[310px] shrink-0 overflow-hidden transition-colors duration-700 ease-in-out motion-reduce:transition-none sm:h-[480px] sm:w-[438px] lg:h-[730px] lg:w-[666px] ${isNight ? "rounded-2xl bg-white" : "bg-black"
                 }`}
             >
               {/* Night / Daylight Pill Toggle */}
@@ -51,15 +68,15 @@ export function NightGlowSection() {
                 type="button"
                 aria-pressed={isNight}
                 onClick={() => setIsNight((prev) => !prev)}
-                className={`absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 cursor-pointer sm:left-6 sm:top-6 ${isNight
-                  ? "border-white/25 bg-black/80 text-white hover:border-white/50 focus-visible:outline-[#B59B76]"
-                  : "border-black bg-black text-white hover:bg-neutral-900 focus-visible:outline-black"
+                className={`absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-normal transition-colors duration-700 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-4 cursor-pointer sm:left-6 sm:top-6 ${isNight
+                  ? "border-black/25 bg-black text-white hover:bg-neutral-900 focus-visible:outline-black"
+                  : "border-white/25 bg-black text-white hover:border-white/50 focus-visible:outline-[#B59B76]"
                   }`}
               >
                 <span>{isNight ? "Night" : "Daylight"}</span>
                 <span
                   aria-hidden="true"
-                  className={`h-3 w-3 rounded-full transition-colors duration-300 ${isNight ? "bg-[#C2A682]" : "bg-white"
+                  className={`h-3 w-3 rounded-full transition-colors duration-700 ease-in-out motion-reduce:transition-none ${isNight ? "bg-[#C2A682]" : "bg-white"
                     }`}
                 />
               </button>
@@ -69,15 +86,16 @@ export function NightGlowSection() {
                 alt="Front view of Sidus Austris watch showing glowing cyan night lume"
                 fill
                 sizes="(min-width: 1024px) 666px, (min-width: 640px) 438px, 310px"
-                className={`object-contain transition-opacity duration-300 ${isNight ? "opacity-100" : "opacity-0"
+                className={`object-contain transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${isNight ? "opacity-0" : "opacity-100"
                   }`}
               />
               <Image
-                src="/images/night-glow/watch-center-day.jpg"
-                alt="Front view of Sidus Austris watch in daylight mode"
+                src="/images/night-glow/outrider-front-transparent.png"
+                alt="Front view of the silver Outrider watch"
                 fill
                 sizes="(min-width: 1024px) 666px, (min-width: 640px) 438px, 310px"
-                className={`object-contain transition-opacity duration-300 ${isNight ? "opacity-0" : "opacity-100"
+                className={`object-contain scale-[1.58] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                  isNight ? "opacity-100" : "opacity-0"
                   }`}
               />
             </div>
@@ -89,7 +107,18 @@ export function NightGlowSection() {
                 alt="Right angled profile showing luminous watch indices"
                 fill
                 sizes="(min-width: 1024px) 285px, 25vw"
-                className="object-contain"
+                className={`object-contain transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                  isNight ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <Image
+                src="/images/night-glow/outrider-angle-left.png"
+                alt="Right angled view of the silver Outrider watch"
+                fill
+                sizes="(min-width: 1024px) 285px, 25vw"
+                className={`object-contain scale-x-[0.83] scale-y-[0.86] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                  isNight ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
           </div>

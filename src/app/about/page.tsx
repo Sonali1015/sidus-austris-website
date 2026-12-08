@@ -54,32 +54,35 @@ export default function AboutPage() {
                 </p>
               </div>
 
+
               <div className="lg:col-span-8">
                 <h2
                   id="about-exploration-heading"
-                  className="font-serif text-[32px] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white lg:text-[40px]"
+                  className="font-serif text-[clamp(24px,3vw,40px)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white"
                 >
                   WHERE TIME MEETS EXPLORATION
                 </h2>
-                <p className="mt-8 max-w-[720px] font-sans text-[20px] font-normal leading-[32px] text-white/85">
+
+                <p className="mt-8 max-w-[720px] font-sans text-[clamp(15px,1.5vw,20px)] font-normal leading-[1.6] text-white/85">
                   We Create Australian-Inspired Timepieces That Combine Refined
                   Design, Reliable Performance And Everyday Durability For Those
                   Who Explore Beyond The Ordinary.
                 </p>
 
-                <div className="mt-10 grid grid-cols-1 gap-y-1 sm:grid-cols-[350px_350px] sm:gap-x-6">
-                  <p className="max-w-[350px] border-l border-brand-gold/60 pl-6 font-sans text-[14px] font-light leading-[28px] text-white/70">
+                <div className="mt-10 grid grid-cols-1 gap-y-1 sm:grid-cols-[minmax(0,350px)_minmax(0,350px)] sm:gap-x-6">
+                  <p className="max-w-full border-l border-brand-gold/60 pl-6 font-sans text-[14px] font-light leading-[28px] text-white/70">
                     From The First Concept To The Final Detail, Every Timepiece
                     Reflects Our Commitment To Quality, Functionality And
                     Timeless Design.
                   </p>
 
-                  <p className="max-w-[320px] font-sans text-[14px] font-light leading-[28px] text-white/70">
+                  <p className="max-w-full font-sans text-[14px] font-light leading-[28px] text-white/70">
                     Our Watches Are More Than Instruments For Measuring Time —
-                    They Are Companions For Every Journey And Every New Horizon.
+                    They Are Companions For  Journey And Every New Horizon.
                   </p>
                 </div>
               </div>
+
             </div>
           </Container>
         </section>

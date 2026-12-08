@@ -222,7 +222,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "thusitha-1",
     quote:
-      "ScaleX Digital has blended with our team and company culture showing impeccable results and improvements in sales from the inception. They studied and understood our company and project portfolio classification to create a successful digital marketing platform that is monitored daily.",
+      "SCALEX DIGITAL HAS BLENDED WITH OUR TEAM AND COMPANY CULTURE, DELIVERING IMPECCABLE RESULTS AND DRIVING SALES IMPROVEMENTS FROM THE VERY BEGINNING. ",
     author: "Thusitha Dewmin",
     timeframe: "1 Week Ago",
     avatar: "/images/testimonials/avatar-thusitha.svg",
@@ -230,7 +230,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "navin-1",
     quote:
-      "The team became a true extension of our business from day one. They took the time to understand our goals, target audience, and brand identity before implementing a strategy that significantly increased our online visibility, lead generation, and overall sales performance",
+      "HE TEAM BECAME A TRUE EXTENSION OF OUR BUSINESS FROM DAY ONE. THEY TOOK THE TIME TO UNDERSTAND OUR GOALS, TARGET AUDIENCE, AND BRAND IDENTITY  ",
     author: "Navin Perera",
     timeframe: "2 Week Ago",
     avatar: "/images/testimonials/avatar-navin.svg",
@@ -238,7 +238,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "tharushi-1",
     quote:
-      "Working with this team has been a fantastic experience. Their expertise in SEO, social media marketing, and paid advertising helped us attract the right customers while consistently improving our return on investment. Their proactive communication and attention to detail truly set them apart",
+      "WORKING WITH THIS TEAM HAS BEEN A FANTASTIC EXPERIENCE. THEIR EXPERTISE IN SEO, SOCIAL MEDIA MARKETING, AND PAID ADVERTISING HAS HELPED US ",
     author: "Tharushi Jewwanthi",
     timeframe: "2 Month Ago",
     avatar: "/images/testimonials/avatar-tharushi.svg",
@@ -246,7 +246,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "thusitha-2",
     quote:
-      "Their digital marketing strategy completely transformed our online presence. From website optimization to targeted campaigns, every step was carefully planned and monitored. We have seen remarkable growth in website traffic, customer engagement, and qualified leads within just a few months",
+      "WORKING WITH THIS TEAM HAS BEEN A FANTASTIC EXPERIENCE. THEIR EXPERTISE IN SEO, SOCIAL MEDIA MARKETING, AND PAID ADVERTISING HAS HELPED US ",
     author: "Thusitha Dewmin",
     timeframe: "1 Week Ago",
     avatar: "/images/testimonials/avatar-thusitha.svg",

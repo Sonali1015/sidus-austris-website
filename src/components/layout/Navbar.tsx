@@ -10,11 +10,7 @@ import {
   ShoppingBag,
   User,
 } from "lucide-react";
-import {
-  CURRENCIES,
-  NAV_EXPLORE_LINKS,
-  NAV_SUPPORT_LINKS,
-} from "@/data/home";
+import { CURRENCIES, NAV_EXPLORE_LINKS, NAV_SUPPORT_LINKS } from "@/data/home";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 type OpenMenu = "explore" | "support" | "currency" | null;
@@ -54,7 +50,9 @@ function NavArrowLinkList({
                 onFocus={() => onHoverItem?.(item.label)}
                 onBlur={() => onHoverItem?.(null)}
                 className={`group flex items-center justify-between font-sans text-[15px] font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76] ${
-                  isHighlighted ? "text-white" : "text-white/90 hover:text-white"
+                  isHighlighted
+                    ? "text-white"
+                    : "text-white/90 hover:text-white"
                 }`}
               >
                 <span>{item.label}</span>
@@ -78,7 +76,8 @@ function NavArrowLinkList({
 export function Navbar() {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [hoveredExplore, setHoveredExplore] = useState<string | null>(null);
-  const [currency, setCurrency] = useState<(typeof CURRENCIES)[number]>("CAD/$");
+  const [currency, setCurrency] =
+    useState<(typeof CURRENCIES)[number]>("CAD/$");
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -139,8 +138,9 @@ export function Navbar() {
             >
               <span>EXPLORE</span>
               <ChevronDown
-                className={`h-4 w-4 stroke-[2.25] transition-transform duration-200 ${openMenu === "explore" ? "rotate-180" : ""
-                  }`}
+                className={`h-4 w-4 stroke-[2.25] transition-transform duration-200 ${
+                  openMenu === "explore" ? "rotate-180" : ""
+                }`}
                 aria-hidden="true"
               />
             </button>
@@ -166,8 +166,9 @@ export function Navbar() {
             >
               <span>SUPPORT</span>
               <ChevronDown
-                className={`h-4 w-4 stroke-[2.25] transition-transform duration-200 ${openMenu === "support" ? "rotate-180" : ""
-                  }`}
+                className={`h-4 w-4 stroke-[2.25] transition-transform duration-200 ${
+                  openMenu === "support" ? "rotate-180" : ""
+                }`}
                 aria-hidden="true"
               />
             </button>
@@ -204,7 +205,7 @@ export function Navbar() {
 
         {/* Controls Aligned & Equally Distributed Inside the 416px Trapezoid Shape */}
         <div className="relative z-10 flex h-full w-full items-center justify-between pl-16 pr-10 lg:pr-12">
-          <div className="relative">
+          <div className="relative flex h-full items-center">
             <button
               type="button"
               aria-label={`Select currency, current ${currency}`}
@@ -215,8 +216,9 @@ export function Navbar() {
             >
               <span>{currency}</span>
               <ChevronDown
-                className={`h-4 w-4 stroke-[2.25] transition-transform duration-200 ${openMenu === "currency" ? "rotate-180" : ""
-                  }`}
+                className={`h-4 w-4 stroke-[2.25] transition-transform duration-200 ${
+                  openMenu === "currency" ? "rotate-180" : ""
+                }`}
                 aria-hidden="true"
               />
             </button>
@@ -224,34 +226,42 @@ export function Navbar() {
               <div
                 role="listbox"
                 aria-label="Currency"
-                className="absolute right-0 top-full mt-5 w-28 border border-white/15 bg-[#0C0D0E]/95 py-1.5 backdrop-blur-md shadow-xl"
+                className="absolute left-0 top-full z-40 w-[320px] bg-black px-8 py-10 "
               >
-                {CURRENCIES.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    role="option"
-                    aria-selected={currency === option}
-                    onClick={() => {
-                      setCurrency(option);
-                      setOpenMenu(null);
-                    }}
-                    className={`block w-full px-3.5 py-1.5 text-left font-sans text-[14px] font-medium transition-colors cursor-pointer ${currency === option
-                      ? "bg-white/10 text-white"
-                      : "text-white/75 hover:bg-white/5 hover:text-white"
-                      }`}
-                  >
-                    {option}
-                  </button>
-                ))}
+                <p className="font-sans text-[12.5px] font-normal uppercase tracking-[0.06em] text-[#7E7C76]">
+                  SELECT CURRENCY
+                </p>
+                <ul className="mt-8 flex flex-col gap-5">
+                  {CURRENCIES.map((option) => (
+                    <li key={option}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={currency === option}
+                        onClick={() => {
+                          setCurrency(option);
+                          setOpenMenu(null);
+                        }}
+                        className={`group flex w-full items-center justify-between font-sans text-[15px] font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76] cursor-pointer ${
+                          currency === option
+                            ? "text-white"
+                            : "text-white/90 hover:text-white"
+                        }`}
+                      >
+                        <span>{option}</span>
+                        <ArrowRight
+                          className="h-4 w-4 stroke-[1.5] text-white/85 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>
 
-          <span
-            aria-hidden="true"
-            className="h-7 w-px shrink-0 bg-white/45"
-          />
+          <span aria-hidden="true" className="h-7 w-px shrink-0 bg-white/45" />
 
           <div className="flex items-center gap-8">
             <button
@@ -275,7 +285,10 @@ export function Navbar() {
               aria-label="Shopping bag"
               className="text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white cursor-pointer"
             >
-              <ShoppingBag className="h-6 w-6 stroke-[1.75]" aria-hidden="true" />
+              <ShoppingBag
+                className="h-6 w-6 stroke-[1.75]"
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>

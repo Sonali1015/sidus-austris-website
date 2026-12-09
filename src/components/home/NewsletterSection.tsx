@@ -56,7 +56,7 @@ export function NewsletterSection() {
             <button
               type="submit"
               aria-label="Subscribe to newsletter"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold text-surface-card transition-colors hover:bg-brand-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface-card cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold text-white transition-colors hover:bg-brand-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface-card cursor-pointer"
             >
               <ArrowRight
                 className="h-4 w-4 stroke-[1.75]"

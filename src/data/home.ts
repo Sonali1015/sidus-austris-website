@@ -59,7 +59,7 @@ export const NAV_EXPLORE_LINKS: NavExploreItem[] = [
 
 export const NAV_SUPPORT_LINKS: FooterLink[] = [
   { label: "Contact Us", href: "/contact" },
-  { label: "FAQs", href: "#footer" },
+  { label: "FAQs", href: "/faq" },
   { label: "Returns", href: "#footer" },
   { label: "Shipping", href: "#footer" },
   { label: "Instructions", href: "#footer" },
@@ -261,7 +261,7 @@ export const FOOTER_EXPLORE_LINKS: FooterLink[] = [
 export const FOOTER_SUPPORT_COLUMNS: FooterLink[][] = [
   [
     { label: "Contact Us", href: "/contact" },
-    { label: "FAQs", href: "#footer" },
+    { label: "FAQs", href: "/faq" },
   ],
   [
     { label: "Returns", href: "#footer" },

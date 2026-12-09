@@ -70,7 +70,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-[14px] text-white/55 sm:flex-row sm:items-center">
           <p>&copy; 2026 Sidus Austris. All Rights Reserved.</p>
           <Link
-            href="#footer"
+            href="/privacy"
             className="transition-colors hover:text-white/85"
           >
             Privacy Policy

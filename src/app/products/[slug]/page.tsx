@@ -42,6 +42,18 @@ async function ProductContent({
     notFound();
   }
 
+  const galleryImages = [
+    { src: product.galleryImages[0], alt: `${product.name} detail view 1` },
+    {
+      src:
+        product.slug === "southern-ocean"
+          ? "/images/products/southern-ocean-gallery-middle.png"
+          : product.lifestyleBanner,
+      alt: `${product.name} worn on wrist`,
+    },
+    { src: product.galleryImages[1], alt: `${product.name} detail view 2` },
+  ];
+
   return (
     <>
       <ProductShowcase product={product} />
@@ -74,16 +86,19 @@ async function ProductContent({
       </section>
 
       {/* Full-Width 3-Column Gallery (no outer margin) */}
-      <section aria-label="Timepiece gallery" className="w-full bg-black pb-20 lg:pb-24">
+      <section
+        aria-label="Timepiece gallery"
+        className="w-full bg-black pb-20 lg:pb-24"
+      >
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
-          {product.galleryImages.map((src, idx) => (
+          {galleryImages.map(({ src, alt }, idx) => (
             <div
               key={idx}
               className="relative aspect-[4/5] w-full overflow-hidden bg-surface-card"
             >
               <Image
                 src={src}
-                alt={`${product.name} detail view ${idx + 1}`}
+                alt={alt}
                 fill
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="object-cover object-center"
@@ -101,9 +116,7 @@ async function ProductContent({
   );
 }
 
-export default function ProductPage({
-  params,
-}: PageProps<"/products/[slug]">) {
+export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
   return (
     <div className="relative flex min-h-screen flex-col bg-black text-white">
       <Navbar />

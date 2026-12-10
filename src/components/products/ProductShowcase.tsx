@@ -15,6 +15,10 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
   const [strapSize, setStrapSize] =
     useState<(typeof STRAP_SIZES)[number]>("Standard");
   const [added, setAdded] = useState(false);
+  const compositeShowcaseImage = isDay
+    ? product.showcaseImages?.day
+    : product.showcaseImages?.night;
+  const hasCompositeShowcase = compositeShowcaseImage !== undefined;
 
   const handleAddToCart = () => {
     setAdded(true);
@@ -28,17 +32,40 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
     >
       {/* Full-Bleed Background Image */}
       <Image
-        src={product.backdropImage}
+        src={compositeShowcaseImage ?? product.backdropImage}
         alt=""
         fill
         priority
         aria-hidden="true"
         sizes="100vw"
-        className="object-cover object-center"
+        className={`object-cover ${
+          hasCompositeShowcase
+            ? "hidden object-[25%_center] lg:block"
+            : "object-center"
+        }`}
+      />
+      {hasCompositeShowcase && (
+        <Image
+          src={product.backdropImage}
+          alt=""
+          fill
+          priority
+          aria-hidden="true"
+          sizes="100vw"
+          className="object-cover object-center lg:hidden"
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/35 ${
+          hasCompositeShowcase ? "lg:hidden" : ""
+        }`}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/35"
+        className={`absolute inset-0 bg-gradient-to-t from-black/75 via-black/60 to-black/65 transition-opacity duration-500 ${
+          isDay ? "opacity-0" : "opacity-100"
+        } ${hasCompositeShowcase ? "lg:hidden" : ""}`}
       />
 
       <Container className="relative z-10">
@@ -60,7 +87,11 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
               <span>{isDay ? "Day" : "Night"}</span>
             </button>
 
-            <div className="relative h-[360px] w-[288px] lg:h-[480px] lg:w-[384px]">
+            <div
+              className={`relative h-[360px] w-[288px] lg:h-[480px] lg:w-[384px] ${
+                hasCompositeShowcase ? "lg:hidden" : ""
+              }`}
+            >
               <Image
                 src={isDay ? product.heroImage : product.nightImage}
                 alt={`${product.collection} ${product.name} timepiece`}

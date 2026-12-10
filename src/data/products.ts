@@ -15,6 +15,10 @@ export interface ProductItem {
   heroImage: string;
   backdropImage: string;
   nightImage: string;
+  showcaseImages?: {
+    day: string;
+    night: string;
+  };
   lifestyleBanner: string;
   galleryImages: [string, string, string];
   editorialStatement: string;
@@ -65,7 +69,11 @@ export const PRODUCTS: ProductItem[] = [
     ],
     heroImage: "/images/six-expressions/watch-southern-ocean.png",
     backdropImage: "/images/six-expressions/backdrop-southern-ocean.jpg",
-    nightImage: "/images/night-glow/watch-center-night.jpg",
+    nightImage: "/images/night-glow/watch-center-night.png",
+    showcaseImages: {
+      day: "/images/products/southern-ocean-showcase-day.png",
+      night: "/images/products/southern-ocean-showcase-night.png",
+    },
     lifestyleBanner: "/images/products/southern-ocean-banner.jpg",
     galleryImages: [
       "/images/collection/southern-ocean-hover.jpg",
@@ -93,7 +101,11 @@ export const PRODUCTS: ProductItem[] = [
     ],
     heroImage: "/images/six-expressions/watch-midnight-meridian.png",
     backdropImage: "/images/six-expressions/backdrop-midnight-meridian.jpg",
-    nightImage: "/images/night-glow/watch-center-night.jpg",
+    nightImage: "/images/night-glow/watch-center-night.png",
+    showcaseImages: {
+      day: "/images/products/midnight-meridian-showcase-day.png",
+      night: "/images/products/midnight-meridian-showcase-night.png",
+    },
     lifestyleBanner: "/images/products/midnight-meridian-wristshot.png",
     galleryImages: [
       "/images/collection/midnight-meridian-hover.jpg",
@@ -121,7 +133,11 @@ export const PRODUCTS: ProductItem[] = [
     ],
     heroImage: "/images/six-expressions/watch-outback.png",
     backdropImage: "/images/six-expressions/backdrop-outback.jpg",
-    nightImage: "/images/night-glow/watch-center-night.jpg",
+    nightImage: "/images/night-glow/watch-center-night.png",
+    showcaseImages: {
+      day: "/images/products/outback-showcase-day.png",
+      night: "/images/products/outback-showcase-night.png",
+    },
     lifestyleBanner: "/images/products/outback-wristshot.png",
     galleryImages: [
       "/images/collection/outback-hover.jpg",
@@ -149,7 +165,11 @@ export const PRODUCTS: ProductItem[] = [
     ],
     heroImage: "/images/six-expressions/watch-coastal-sand.png",
     backdropImage: "/images/six-expressions/backdrop-coastal-sand.jpg",
-    nightImage: "/images/night-glow/watch-center-night.jpg",
+    nightImage: "/images/night-glow/watch-center-night.png",
+    showcaseImages: {
+      day: "/images/products/coastal-sand-showcase-day.png",
+      night: "/images/products/coastal-sand-showcase-night.png",
+    },
     lifestyleBanner: "/images/products/coastal-sand-wristshot.png",
     galleryImages: [
       "/images/collection/coastal-sand-hover.jpg",
@@ -177,7 +197,11 @@ export const PRODUCTS: ProductItem[] = [
     ],
     heroImage: "/images/six-expressions/watch-reef.png",
     backdropImage: "/images/six-expressions/backdrop-reef.jpg",
-    nightImage: "/images/night-glow/watch-center-night.jpg",
+    nightImage: "/images/night-glow/watch-center-night.png",
+    showcaseImages: {
+      day: "/images/products/reef-showcase-day.png",
+      night: "/images/products/reef-showcase-night.png",
+    },
     lifestyleBanner: "/images/products/reef-wristshot.png",
     galleryImages: [
       "/images/collection/reef-hover.jpg",
@@ -205,7 +229,11 @@ export const PRODUCTS: ProductItem[] = [
     ],
     heroImage: "/images/six-expressions/watch-aurora.png",
     backdropImage: "/images/six-expressions/backdrop-aurora.jpg",
-    nightImage: "/images/night-glow/watch-center-night.jpg",
+    nightImage: "/images/night-glow/watch-center-night.png",
+    showcaseImages: {
+      day: "/images/products/aurora-showcase-day.png",
+      night: "/images/products/aurora-showcase-night.png",
+    },
     lifestyleBanner: "/images/products/aurora-wristshot.png",
     galleryImages: [
       "/images/collection/alpine-frost-hover.jpg",

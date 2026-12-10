@@ -79,7 +79,7 @@ export function SixExpressionsSection() {
 
             <div className="mt-8 lg:mt-0">
               <Link
-                href="#new-collection"
+                href="/shop#timepieces"
                 className="inline-block font-sans text-[16px] font-semibold leading-none text-white underline-offset-4 transition-opacity hover:underline hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76] lg:text-[24px]"
               >
                 Explore Collection

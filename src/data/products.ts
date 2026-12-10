@@ -94,11 +94,11 @@ export const PRODUCTS: ProductItem[] = [
     heroImage: "/images/six-expressions/watch-midnight-meridian.png",
     backdropImage: "/images/six-expressions/backdrop-midnight-meridian.jpg",
     nightImage: "/images/night-glow/watch-center-night.jpg",
-    lifestyleBanner: "/images/hero/hero-watches.jpg",
+    lifestyleBanner: "/images/products/midnight-meridian-wristshot.png",
     galleryImages: [
       "/images/collection/midnight-meridian-hover.jpg",
       "/images/collection/midnight-meridian.jpg",
-      "/images/case-design/bracelet-macro.jpg",
+      "/images/six-expressions/watch-midnight-meridian-left.png",
     ],
     editorialStatement:
       "SET BY THE SOUTHERN NIGHT SKY, MIDNIGHT MERIDIAN UNITES UNDERSTATED MONOCHROME DEPTH WITH ENDURING MECHANICAL PRECISION.",
@@ -122,11 +122,11 @@ export const PRODUCTS: ProductItem[] = [
     heroImage: "/images/six-expressions/watch-outback.png",
     backdropImage: "/images/six-expressions/backdrop-outback.jpg",
     nightImage: "/images/night-glow/watch-center-night.jpg",
-    lifestyleBanner: "/images/hero/hero-watches.jpg",
+    lifestyleBanner: "/images/products/outback-wristshot.png",
     galleryImages: [
       "/images/collection/outback-hover.jpg",
       "/images/collection/outback.jpg",
-      "/images/case-design/bracelet-macro.jpg",
+      "/images/six-expressions/watch-outback-left.png",
     ],
     editorialStatement:
       "INSPIRED BY ENDLESS RED HORIZONS, OUTBACK EMBODIES WARMTH, RESILIENCE, AND THE SPIRIT OF EXPLORATION.",
@@ -150,11 +150,11 @@ export const PRODUCTS: ProductItem[] = [
     heroImage: "/images/six-expressions/watch-coastal-sand.png",
     backdropImage: "/images/six-expressions/backdrop-coastal-sand.jpg",
     nightImage: "/images/night-glow/watch-center-night.jpg",
-    lifestyleBanner: "/images/hero/hero-watches.jpg",
+    lifestyleBanner: "/images/products/coastal-sand-wristshot.png",
     galleryImages: [
       "/images/collection/coastal-sand-hover.jpg",
       "/images/collection/coastal-sand.jpg",
-      "/images/case-design/bracelet-macro.jpg",
+      "/images/six-expressions/watch-coastal-sand-left.png",
     ],
     editorialStatement:
       "INSPIRED BY SUNLIT SHORES, COASTAL SAND BRINGS WARMTH, BALANCE, AND REFINED SIMPLICITY TO EVERY MOMENT.",
@@ -178,11 +178,11 @@ export const PRODUCTS: ProductItem[] = [
     heroImage: "/images/six-expressions/watch-reef.png",
     backdropImage: "/images/six-expressions/backdrop-reef.jpg",
     nightImage: "/images/night-glow/watch-center-night.jpg",
-    lifestyleBanner: "/images/hero/hero-watches.jpg",
+    lifestyleBanner: "/images/products/reef-wristshot.png",
     galleryImages: [
-      "/images/collection/aurora-reef-hover.jpg",
-      "/images/collection/aurora-reef.jpg",
-      "/images/case-design/bracelet-macro.jpg",
+      "/images/collection/reef-hover.jpg",
+      "/images/collection/reef.jpg",
+      "/images/six-expressions/watch-reef-left.png",
     ],
     editorialStatement:
       "INSPIRED BY LUMINOUS CORAL WATERS, REEF CAPTURES VIBRANT DEPTH WITH PRECISION ENGINEERING.",
@@ -206,11 +206,11 @@ export const PRODUCTS: ProductItem[] = [
     heroImage: "/images/six-expressions/watch-aurora.png",
     backdropImage: "/images/six-expressions/backdrop-aurora.jpg",
     nightImage: "/images/night-glow/watch-center-night.jpg",
-    lifestyleBanner: "/images/hero/hero-watches.jpg",
+    lifestyleBanner: "/images/products/aurora-wristshot.png",
     galleryImages: [
       "/images/collection/alpine-frost-hover.jpg",
       "/images/collection/alpine-frost.jpg",
-      "/images/case-design/bracelet-macro.jpg",
+      "/images/six-expressions/watch-aurora-left.png",
     ],
     editorialStatement:
       "INSPIRED BY THE SOUTHERN LIGHTS, AURORA UNITES RARE ATMOSPHERIC COLOR WITH TIMELESS MECHANICAL CRAFT.",

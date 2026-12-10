@@ -2,13 +2,19 @@ import { NEW_COLLECTION_ITEMS } from "@/data/home";
 import { CollectionWatchCard } from "@/components/ui/CollectionWatchCard";
 import { Container } from "@/components/ui/Container";
 
-export function NewCollectionSection() {
+interface NewCollectionSectionProps {
+  productLinks?: boolean;
+}
+
+export function NewCollectionSection({
+  productLinks = false,
+}: NewCollectionSectionProps) {
   return (
     <section id="new-collection" className="bg-black py-20 lg:py-14">
       <Container>
         <div className="flex flex-col gap-[24px]">
           <h2 className="font-serif text-[32px] font-semibold uppercase  text-white lg:text-[40px]">
-            NEW COLLECTION
+            COLLECTION
           </h2>
           <span className="self-end text-[20px] font-light text-white/75">
             Scroll to explore
@@ -29,7 +35,9 @@ export function NewCollectionSection() {
               hoverImage={item.hoverImage}
               alt={item.alt}
               hoverAlt={item.hoverAlt}
-              href={item.href}
+              href={
+                productLinks ? `/products/${item.id.toLowerCase()}` : item.href
+              }
             />
           ))}
         </div>

@@ -23,8 +23,8 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-[#1F1F1F] p-8 lg:p-12">
-      <h2 className="font-serif text-[28px] font-semibold uppercase tracking-[0.02em] text-white lg:text-[40px]">
+    <div className="bg-[#1F1F1F] p-6 sm:p-8 lg:p-12">
+      <h2 className="font-serif text-[26px] font-semibold uppercase tracking-[0.02em] text-white sm:text-[28px] lg:text-[40px]">
         GET IN TOUCH
       </h2>
       <p className="mt-2.5 max-w-[400px] font-sans text-[16px] font-light leading-[1.65] text-white/70">

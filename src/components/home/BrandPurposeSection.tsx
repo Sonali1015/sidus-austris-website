@@ -3,11 +3,11 @@ import { Container } from "@/components/ui/Container";
 
 export function BrandPurposeSection() {
   return (
-    <section id="brand-purpose" className="bg-black py-28 lg:py-42">
+    <section id="brand-purpose" className="bg-black py-16 sm:py-20 lg:py-42">
       <Container>
-        <div className="flex flex-col items-start gap-12 lg:flex-row lg:gap-20 xl:gap-[176px]">
+        <div className="flex flex-col items-start gap-8 sm:gap-12 lg:flex-row lg:gap-20 xl:gap-[176px]">
           {/* Left Column */}
-          <div className="w-full max-w-[295px] shrink-0">
+          <div className="hidden w-full max-w-[295px] shrink-0 lg:block">
             <h2 className="font-sans text-[20px] font-medium uppercase leading-[28px] tracking-[0.04em] text-white">
               SIDUS AUSTRIS
             </h2>
@@ -19,8 +19,8 @@ export function BrandPurposeSection() {
           </div>
 
           {/* Right Column aligned to 2nd line of left paragraph on lg+ */}
-          <div className="flex-1 lg:pt-[74px]">
-            <p className="font-serif text-[30px] font-semibold uppercase leading-[1.35] sm:text-[34px] lg:text-[40px] lg:leading-[56px]">
+          <div className="w-full text-center lg:flex-1 lg:pt-[74px] lg:text-left">
+            <p className="font-serif text-[26px] font-semibold uppercase leading-[1.25] sm:text-[34px] sm:leading-[1.35] lg:text-[40px] lg:leading-[56px]">
               <span className="text-white">
                 BENEATH THE SOUTHERN SKY, EVERY STAR TELLS A STORY.
               </span>{" "}
@@ -29,15 +29,15 @@ export function BrandPurposeSection() {
               </span>
             </p>
 
-            <div className="flex flex-col-reverse items-start gap-8 lg:flex-row lg:items-start lg:gap-4">
+            <div className="flex flex-col-reverse items-center gap-8 lg:flex-row lg:items-start lg:gap-4">
               <div className="shrink-0 lg:-ml-8 lg:-mt-0">
                 <ArrowCircleButton
-                  href="#new-collection"
+                  href="/about"
                   label="Explore the collection"
                   size="lg"
                 />
               </div>
-              <p className="font-serif text-[30px] font-semibold uppercase leading-[1.35] tracking-[0.01em] text-[#7E7C76] sm:text-[34px] lg:text-[40px] lg:leading-[56px]">
+              <p className="font-serif text-[26px] font-semibold uppercase leading-[1.25] tracking-[0.01em] text-[#7E7C76] sm:text-[34px] sm:leading-[1.35] lg:text-[40px] lg:leading-[56px] lg:text-left">
                 HORIZONS AND THE SPIRIT DISCOVERY.
               </p>
             </div>

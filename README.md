@@ -1,52 +1,78 @@
-# Sidus Austris Website
+# Sidus Austris
 
-Frontend codebase for the Sidus Austris static website.
+A responsive brand and product showcase website for Sidus Austris, an Australian-inspired timepiece brand. The site presents the brand story, watch collections, product details, and customer support information.
 
-## Tech Stack
+## Overview
 
-- **Framework:** Next.js (App Router)
-- **UI Library:** React
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4
-- **Icons:** Lucide React
-- **Linting:** ESLint (`eslint-config-next`)
-- **Package Manager:** npm
+- Editorial homepage with responsive product and brand sections
+- Brand story and craftsmanship page
+- Watch catalog and individual product detail pages
+- Contact form, frequently asked questions, and privacy policy
+- Shared responsive navigation and footer
 
-## Project Structure
+## Technology
 
-```text
-├── public/
-│   ├── icons/            # Brand marks and icons
-│   └── images/           # Static imagery (hero, nav, collection, night-glow, six-expressions)
-├── src/
-│   ├── app/              # Next.js App Router pages, layout, and global styles
-│   ├── components/
-│   │   ├── home/         # Homepage section components
-│   │   ├── layout/       # Global Navbar and Footer
-│   │   └── ui/           # Reusable UI primitives (Container, ArrowCircleButton, BrandLogo, CollectionWatchCard)
-│   └── data/             # Typed content and navigation data (home.ts)
-├── AGENTS.md             # AI agent & engineering conventions
-├── STYLE.md              # Design system & code style guide
-├── eslint.config.mjs     # ESLint configuration
-├── next.config.ts        # Next.js configuration
-├── package.json          # Dependencies and npm scripts
-└── tsconfig.json         # TypeScript configuration
-```
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Lucide React
+- ESLint
 
 ## Getting Started
 
-Install dependencies (if needed) and start the local development server:
+Install the project dependencies and start the development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-## Available Scripts
+## Scripts
 
-- `npm run dev` — Start the Next.js development server
-- `npm run build` — Build the application for production
-- `npm run start` — Start the production server
-- `npm run lint` — Run ESLint across the project
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run ESLint across the project |
+| `npx tsc --noEmit` | Check TypeScript without emitting files |
+
+## Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Homepage |
+| `/about` | Brand story and craftsmanship |
+| `/shop` | Watch catalog |
+| `/products/[slug]` | Product detail page |
+| `/contact` | Contact information and enquiry form |
+| `/faq` | Frequently asked questions |
+| `/privacy` | Privacy policy |
+
+## Repository Layout
+
+```text
+public/
+├── icons/                  # Brand marks and icon assets
+└── images/                 # Editorial, collection, and product photography
+src/
+├── app/                    # Routes, root layout, and global styles
+├── components/
+│   ├── contact/            # Contact form
+│   ├── home/               # Homepage sections
+│   ├── layout/             # Shared navigation and footer
+│   ├── products/           # Product showcase and details
+│   ├── shop/               # Shop catalog
+│   └── ui/                 # Shared interface primitives
+└── data/                   # Typed content for pages and products
+```
+
+## Project Guidance
+
+- [AGENTS.md](./AGENTS.md) contains repository-specific engineering and contribution guidance.
+- [STYLE.md](./STYLE.md) documents the visual system, responsive layout, accessibility, and component conventions.
+
+When contributing, keep changes focused, preserve existing page behavior, use the shared design tokens and components, and validate changes with ESLint and TypeScript.

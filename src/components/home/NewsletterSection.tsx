@@ -19,24 +19,24 @@ export function NewsletterSection() {
     <section
       id="newsletter"
       aria-labelledby="newsletter-heading"
-      className="bg-transparent px-0 pt-40 pb-14 lg:pt-42 lg:pb-32"
+      className="bg-transparent px-0 pt-28 pb-44 sm:pt-32 sm:pb-14 lg:pt-42 lg:pb-32"
     >
       <Container>
         <div className="mx-auto max-w-[740px] text-center">
           <h2
             id="newsletter-heading"
-            className="font-serif text-[40px] font-semibold uppercase tracking-[0.02em] text-white lg:text-[40px]"
+            className="mx-auto max-w-[620px] font-serif text-[28px] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-white sm:text-[40px]"
           >
             STAY INSPIRED. STAY UPDATED.
           </h2>
-          <p className="mx-auto mt-2.5 max-w-[540px] text-[16px] font-light leading-[1.65] text-white/75">
+          <p className="mx-auto mt-6 max-w-[320px] text-[14px] font-light leading-[1.45] text-white/60 sm:mt-2.5 sm:max-w-[540px] sm:text-[16px] sm:leading-[1.65] sm:text-white/75">
             Subscribe To Our Newsletter To Receive The Latest Updates, Insights,
             Tips, And Exclusive Offers Straight To Your Inbox.
           </p>
 
           <form
             onSubmit={handleSubmit}
-            className="mx-auto mt-7 flex max-w-[400px] items-center rounded-full bg-white p-1 pl-5 shadow-sm"
+            className="mx-auto mt-12 flex h-12 max-w-[288px] items-center rounded-full bg-white p-1 pl-5 shadow-sm sm:mt-7 sm:h-auto sm:max-w-[400px]"
           >
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
@@ -56,7 +56,7 @@ export function NewsletterSection() {
             <button
               type="submit"
               aria-label="Subscribe to newsletter"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold text-white transition-colors hover:bg-brand-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface-card cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-gold text-white transition-colors hover:bg-brand-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface-card cursor-pointer sm:h-9 sm:w-9"
             >
               <ArrowRight
                 className="h-4 w-4 stroke-[1.75]"

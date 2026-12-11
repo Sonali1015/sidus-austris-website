@@ -44,7 +44,7 @@ export const NAV_EXPLORE_LINKS: NavExploreItem[] = [
   {
     label: "Outrider",
     cardTitle: "OUTRIDER",
-    href: "#new-collection",
+    href: "/#six-expressions",
     image: "/images/nav/explore-outrider.jpg",
     alt: "Outrider watch collection on dark stone",
   },

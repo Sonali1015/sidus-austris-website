@@ -22,7 +22,7 @@ export function BrandLogo({ variant = "header", href = "/" }: BrandLogoProps) {
           width={180}
           height={78}
           priority
-          className="h-[56px] w-auto object-contain lg:h-[64px]"
+          className="h-[40px] w-auto object-contain sm:h-[48px] lg:h-[64px]"
         />
       </Link>
     );

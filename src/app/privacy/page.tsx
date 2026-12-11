@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
       <main className="flex-1">
         <section
           aria-label="Privacy Policy"
-          className="relative h-[420px] w-full overflow-hidden bg-[#080A0D] lg:h-[500px]"
+          className="relative h-[360px] w-full overflow-hidden bg-[#080A0D] sm:h-[420px] lg:h-[500px]"
         >
           <Image
             src="/images/privacy/privacy-hero.jpg"
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
             className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/25"
           />
           <Container className="relative z-10 flex h-full flex-col justify-end pb-12 lg:pb-14">
-            <h1 className="font-serif text-[44px] font-medium uppercase leading-none tracking-[0.04em] text-white lg:text-[56px]">
+            <h1 className="font-serif text-[clamp(32px,9vw,44px)] font-medium uppercase leading-none tracking-[0.04em] text-white sm:text-[44px] lg:text-[56px]">
               Privacy Policy
             </h1>
           </Container>
@@ -42,14 +42,14 @@ export default function PrivacyPolicyPage() {
 
         <section
           aria-labelledby="privacy-intro-heading"
-          className="bg-black py-20 lg:py-28"
+          className="bg-black py-14 sm:py-20 lg:py-28"
         >
           <Container>
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-4">
                 <h2
                   id="privacy-intro-heading"
-                  className="mt-4 font-serif text-[32px] font-semibold uppercase leading-[1.12] tracking-[0.01em] text-white lg:text-[40px]"
+                  className="mt-4 font-serif text-[clamp(28px,8vw,40px)] font-semibold uppercase leading-[1.12] tracking-[0.01em] text-white lg:text-[40px]"
                 >
                   Your privacy matters
                 </h2>
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
                 {POLICY_SECTIONS.map((section, index) => (
                   <li
                     key={section.title}
-                    className="grid grid-cols-[36px_minmax(0,1fr)] gap-x-4 border-t border-white/15 py-6 last:border-b"
+                    className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-3 border-t border-white/15 py-5 last:border-b sm:grid-cols-[36px_minmax(0,1fr)] sm:gap-x-4 sm:py-6"
                   >
                     <span
                       aria-hidden="true"

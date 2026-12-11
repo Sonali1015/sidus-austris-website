@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Container } from "@/components/ui/Container";
@@ -21,7 +20,7 @@ export default function ContactPage() {
         {/* Hero Banner */}
         <section
           aria-label="Contact Us Hero"
-          className="relative h-[420px] w-full overflow-hidden bg-[#080A0D] lg:h-[500px] mb"
+          className="relative h-[360px] w-full overflow-hidden bg-[#080A0D] sm:h-[420px] lg:h-[500px]"
         >
           <Image
             src="/images/contact/contact-hero.jpg"
@@ -57,15 +56,15 @@ export default function ContactPage() {
         {/* Contact Details & Form */}
         <section
           aria-labelledby="contact-details-heading"
-          className="bg-black py-24 lg:py-32"
+          className="bg-black py-14 sm:py-20 lg:py-32"
         >
           <Container>
-            <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
               {/* Left Column */}
               <div className="lg:col-span-6">
                 <h2
                   id="contact-details-heading"
-                  className="max-w-[560px] font-serif text-[32px] font-semibold uppercase leading-[1.15] tracking-[0.01em] text-white lg:text-[40px]"
+                  className="max-w-[560px] font-serif text-[clamp(28px,8vw,40px)] font-semibold uppercase leading-[1.15] tracking-[0.01em] text-white lg:text-[40px]"
                 >
                   WE ARE ALWAYS READY TO HELP YOU AND ANSWER YOUR QUESTIONS.
                 </h2>
@@ -76,8 +75,8 @@ export default function ContactPage() {
                   Experience With SIDUS AUSTRIS Exceptional.
                 </p>
 
-                <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-brand-gold/50">
-                  <div className="sm:pr-6">
+                <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 md:grid-cols-3 md:gap-0 md:divide-x md:divide-brand-gold/50">
+                  <div className="md:pr-6">
                     <p className="font-sans text-[16px] font-semibold uppercase tracking-[0.08em] text-white">
                       OUR LOCATION
                     </p>
@@ -86,7 +85,7 @@ export default function ContactPage() {
                     </p>
                   </div>
 
-                  <div className="sm:px-6">
+                  <div className="md:px-6">
                     <p className="font-sans text-[16px] font-semibold uppercase tracking-[0.08em] text-white">
                       CALL US
                     </p>
@@ -95,7 +94,7 @@ export default function ContactPage() {
                     </p>
                   </div>
 
-                  <div className="sm:pl-6">
+                  <div className="md:pl-6">
                     <p className="font-sans text-[16px] font-semibold uppercase tracking-[0.08em] text-white">
                       EMAIL
                     </p>

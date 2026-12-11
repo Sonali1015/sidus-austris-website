@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Container } from "@/components/ui/Container";
@@ -20,7 +19,7 @@ export default function AboutPage() {
         {/* Hero Banner */}
         <section
           aria-label="Our Story Hero"
-          className="relative h-[420px] w-full overflow-hidden bg-[#080A0D] lg:h-[520px]"
+          className="relative h-[360px] w-full overflow-hidden bg-[#080A0D] sm:h-[420px] lg:h-[520px]"
         >
           <Image
             src="/images/about/our-story-hero.jpg"
@@ -44,10 +43,10 @@ export default function AboutPage() {
         {/* Where Time Meets Exploration */}
         <section
           aria-labelledby="about-exploration-heading"
-          className="bg-black py-24 lg:py-32"
+          className="bg-black py-14 sm:py-20 lg:py-32"
         >
           <Container>
-            <div className="grid grid-cols-1 items-start gap-42 lg:grid-cols-12">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
                 <p className="font-sans text-[20px] font-medium uppercase tracking-[0.08em] text-white">
                   SIDUS AUSTRIS
@@ -69,14 +68,14 @@ export default function AboutPage() {
                   Who Explore Beyond The Ordinary.
                 </p>
 
-                <div className="mt-10 grid grid-cols-1 gap-y-1 sm:grid-cols-[minmax(0,350px)_minmax(0,350px)] sm:gap-x-6">
-                  <p className="max-w-full border-l border-brand-gold/60 pl-6 font-sans text-[14px] font-light leading-[28px] text-white/70">
+                <div className="mt-8 grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 lg:mt-10">
+                  <p className="max-w-[350px] border-l border-brand-gold/60 pl-6 font-sans text-[14px] font-light leading-[28px] text-white/70">
                     From The First Concept To The Final Detail, Every Timepiece
                     Reflects Our Commitment To Quality, Functionality And
                     Timeless Design.
                   </p>
 
-                  <p className="max-w-full font-sans text-[14px] font-light leading-[28px] text-white/70">
+                  <p className="max-w-[350px] pl-6 font-sans text-[14px] font-light leading-[28px] text-white/70">
                     Our Watches Are More Than Instruments For Measuring Time —
                     They Are Companions For  Journey And Every New Horizon.
                   </p>
@@ -90,27 +89,27 @@ export default function AboutPage() {
         {/* Our Craft */}
         <section
           aria-labelledby="about-craft-heading"
-          className="bg-black py-20 lg:py-20"
+          className="bg-black py-14 sm:py-16 lg:py-20"
         >
           <Container>
             <div className="mx-auto max-w-[680px] text-center">
               <h2
                 id="about-craft-heading"
-                className="font-serif text-[32px] font-semibold uppercase tracking-[0.02em] text-white lg:text-[40px]"
+                className="font-serif text-[clamp(28px,8vw,40px)] font-semibold uppercase tracking-[0.02em] text-white lg:text-[40px]"
               >
                 OUR CRAFT
               </h2>
               <p className="mt-2 font-sans text-[18px] font-normal text-white/80">
                 Where Design Meets Precision
               </p>
-              <p className="mt-4 font-sans text-[16x] font-light leading-[28px] text-white/65">
+              <p className="mt-4 font-sans text-[14px] font-light leading-6 text-white/65 sm:text-[16px] sm:leading-[28px]">
                 Every Detail Matters. From Carefully Considered Proportions To
                 The Finishing Of Each Component, Our Approach Brings Together
                 Aesthetics, Engineering And Functionality.
               </p>
             </div>
 
-            <div className="mt-18 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-8 md:mt-16 md:grid-cols-2">
               {/* Left Craft Card */}
               <div className="relative aspect-square w-full overflow-hidden bg-surface-card">
                 <Image
@@ -124,9 +123,9 @@ export default function AboutPage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"
                 />
-                <div className="absolute bottom-7 right-7 max-w-[280px] text-right">
+                <div className="absolute bottom-5 right-5 max-w-[280px] text-right sm:bottom-7 sm:right-7">
                   <div className="mb-2.5 ml-auto h-px w-10 bg-brand-gold" />
-                  <p className="font-sans text-[16px] font-light leading-[28px] text-white/85">
+                  <p className="font-sans text-[14px] font-light leading-6 text-white/85 sm:text-[16px] sm:leading-[28px]">
                     Every Detail Is Carefully Designed To Ensure Quality,
                     Strength And Timeless Style.
                   </p>
@@ -146,9 +145,9 @@ export default function AboutPage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-transparent"
                 />
-                <div className="absolute right-7 top-7 max-w-[280px] text-right">
+                <div className="absolute right-5 top-5 max-w-[280px] text-right sm:right-7 sm:top-7">
                   <div className="mb-2.5 ml-auto h-px w-10 bg-brand-gold" />
-                  <p className="font-sans text-[16px] font-light leading-[28px] text-white/85">
+                  <p className="font-sans text-[14px] font-light leading-6 text-white/85 sm:text-[16px] sm:leading-[28px]">
                     Carefully Crafted Metal Links Provide A Smooth Finish,
                     Lasting Strength And Everyday Comfort.
                   </p>
@@ -161,10 +160,10 @@ export default function AboutPage() {
         {/* Vision Statement */}
         <section
           aria-label="Our Vision"
-          className="bg-black py-24 lg:py-32"
+          className="bg-black py-14 sm:py-20 lg:py-32"
         >
           <Container>
-            <p className="mx-auto max-w-[780px] text-center font-serif text-[40px] font-semibold uppercase leading-[1.25] tracking-[0.01em] text-white lg:text-[40px]">
+            <p className="mx-auto max-w-[780px] text-center font-serif text-[clamp(28px,8vw,40px)] font-semibold uppercase leading-[1.2] tracking-[0.01em] text-white lg:text-[40px] lg:leading-[1.25]">
               OUR VISION IS TO CREATE DISTINCTIVE TIMEPIECES THAT BRING TOGETHER
               TIMELESS DESIGN, PRECISION AND QUALITY. INSPIRED BY THE BEAUTY OF
               AUSTRALIA&apos;S LANDSCAPES.

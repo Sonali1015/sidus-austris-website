@@ -9,20 +9,20 @@ export function CaseDesignSection() {
       className="relative bg-black"
     >
       {/* Panel 1: Case Design (sticks while Bracelet Design slides up over it) */}
-      <div className="sticky top-0 z-10 min-h-screen bg-black py-28 lg:py-36">
+      <div className="relative z-10 min-h-0 bg-black py-14 sm:py-20 lg:sticky lg:top-0 lg:min-h-screen lg:py-36">
         <Container>
           {/* Top-Right Section Heading */}
           <div className="mb-8 flex justify-end lg:mb-10">
             <h2
               id="case-design-heading"
-              className="font-serif text-[32px] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white lg:text-[40px]"
+              className="font-serif text-[clamp(1.75rem,7vw,2.5rem)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white sm:text-[32px] lg:text-[40px]"
             >
               ENGINEERED WITH PRECISION
             </h2>
           </div>
 
           {/* Two-Column Asymmetric Layout */}
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left Column: Eyebrow, Description, CTA, and Secondary Detail Image */}
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
@@ -44,7 +44,7 @@ export function CaseDesignSection() {
               </div>
 
               {/* Smaller Left Profile Image */}
-              <div className="relative mt-12 aspect-[4/5] w-full max-w-[300px] overflow-hidden border border-white/10 bg-surface-card lg:mt-16">
+              <div className="relative mt-8 hidden aspect-[4/5] w-full max-w-[300px] overflow-hidden border border-white/10 bg-surface-card sm:mt-12 lg:mt-16 lg:block">
                 <Image
                   src="/images/casedesign2.png"
                   alt="Side profile of the Sidus Austris watch case showing brushed steel lugs and bevels"
@@ -75,21 +75,21 @@ export function CaseDesignSection() {
       <div
         id="bracelet-design"
         aria-labelledby="bracelet-design-heading"
-        className="relative z-20 min-h-screen border-t border-white/15 bg-black py-28 shadow-[0_-24px_60px_rgba(0,0,0,0.9)] lg:py-36"
+        className="relative z-20 min-h-0 border-t border-white/15 bg-black py-14 shadow-[0_-24px_60px_rgba(0,0,0,0.9)] sm:py-20 lg:min-h-screen lg:py-36"
       >
         <Container>
           {/* Top-Left Section Heading */}
           <div className="mb-8 flex justify-start lg:mb-10">
             <h2
               id="bracelet-design-heading"
-              className="font-serif text-[32px] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white lg:text-[40px]"
+              className="font-serif text-[clamp(1.75rem,7vw,2.5rem)] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-white sm:text-[32px] lg:text-[40px]"
             >
               CRAFTED FOR EVERY MOMENT
             </h2>
           </div>
 
           {/* Two-Column Asymmetric Layout */}
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left Column: Large Close-Up Bracelet Macro Image */}
             <div className="lg:col-span-7">
               <div className="relative aspect-square w-full overflow-hidden border border-white/10 bg-surface-card lg:h-[600px] lg:aspect-auto">

@@ -21,11 +21,11 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="bg-black py-20 lg:py-28"
+      className="bg-black py-14 sm:py-20 lg:py-28"
     >
       <Container>
-        <div className="grid min-h-[390px] overflow-hidden  lg:grid-cols-[minmax(270px,0.9fr)_2fr]">
-          <div className="flex flex-col justify-between border-b border-white/10 p-8 lg:border-b-0 lg:border-r lg:p-10">
+        <div className="grid min-h-0 overflow-hidden lg:min-h-[390px] lg:grid-cols-[minmax(270px,0.9fr)_2fr]">
+          <div className="flex flex-col justify-between border-b border-white/10 p-5 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
             <div>
               <p className="mt-5 max-w-[270px] text-[16px] font-light leading-[1.75] text-white/60">
                 Real experiences from the people we work with, and the results
@@ -59,7 +59,7 @@ export function TestimonialsSection() {
             role="region"
             aria-label="Customer testimonials"
             aria-live="polite"
-            className="min-w-0 overflow-hidden p-8 lg:p-12"
+            className="min-w-0 overflow-hidden p-5 sm:p-8 lg:p-12"
           >
             <div className="h-full w-full overflow-hidden">
               <div
@@ -80,7 +80,7 @@ export function TestimonialsSection() {
                       >
                         &ldquo;
                       </span>
-                      <p className="max-w-[980px] font-serif text-[27px] font-medium leading-[1.25] text-white sm:text-[32px] lg:text-[40px]">
+                      <p className="max-w-[980px] font-serif text-[24px] font-medium leading-[1.25] text-white sm:text-[32px] lg:text-[40px]">
                         {item.quote}
                       </p>
                     </div>

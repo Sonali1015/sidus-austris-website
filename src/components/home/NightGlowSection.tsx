@@ -10,14 +10,14 @@ export function NightGlowSection() {
   return (
     <section
       id="night-glow"
-      className={`${isNight ? "bg-white" : "bg-black"} pt-36 pb-28 transition-colors duration-700 ease-in-out motion-reduce:transition-none lg:pt-48 lg:pb-20`}
+      className={`${isNight ? "bg-white" : "bg-black"} pt-20 pb-16 transition-colors duration-700 ease-in-out motion-reduce:transition-none sm:pt-28 sm:pb-20 lg:pt-48 lg:pb-20`}
       aria-labelledby="night-glow-heading"
     >
       <Container>
         <div className="mx-auto max-w-[720px] text-center">
           <h2
             id="night-glow-heading"
-            className={`font-serif text-[40px] font-semibold uppercase transition-colors duration-700 ease-in-out motion-reduce:transition-none lg:text-[40px] ${
+            className={`font-serif text-[clamp(1.75rem,8vw,2.5rem)] font-semibold uppercase leading-[1.1] transition-colors duration-700 ease-in-out motion-reduce:transition-none sm:text-[40px] ${
               isNight ? "text-neutral-900" : "text-white"
             }`}
           >
@@ -34,10 +34,10 @@ export function NightGlowSection() {
         </div>
 
         {/* Watch Triptych */}
-        <div className="mx-auto mt-14 w-full">
+        <div className="mx-auto mt-10 w-full sm:mt-14">
           <div className="flex items-center justify-center gap-3 sm:gap-6 lg:gap-8">
             {/* Left Angled Profile */}
-            <div className="relative h-[220px] flex-1 max-w-[320px] sm:h-[340px] lg:h-[440px]">
+            <div className="relative hidden h-[220px] max-w-[320px] flex-1 md:block sm:h-[340px] lg:h-[440px]">
               <Image
                 src="/images/night-glow/watch-left.jpg"
                 alt="Left angled profile showing luminous watch indices"
@@ -60,7 +60,7 @@ export function NightGlowSection() {
 
             {/* Center Watch (666 x 730 on desktop) with Night / Daylight Toggle */}
             <div
-              className={`relative h-[340px] w-[310px] shrink-0 overflow-hidden transition-colors duration-700 ease-in-out motion-reduce:transition-none sm:h-[480px] sm:w-[438px] lg:h-[730px] lg:w-[666px] ${isNight ? "rounded-2xl bg-white" : "bg-black"
+              className={`relative h-[320px] w-full max-w-[310px] shrink-0 overflow-hidden transition-colors duration-700 ease-in-out motion-reduce:transition-none sm:h-[480px] sm:w-[438px] sm:max-w-none lg:h-[730px] lg:w-[clamp(480px,50vw,666px)] ${isNight ? "rounded-2xl bg-white" : "bg-black"
                 }`}
             >
               {/* Night / Daylight Pill Toggle */}
@@ -85,7 +85,7 @@ export function NightGlowSection() {
                 src="/images/night-glow/watch-center-night.jpg"
                 alt="Front view of Sidus Austris watch showing glowing cyan night lume"
                 fill
-                sizes="(min-width: 1024px) 666px, (min-width: 640px) 438px, 310px"
+                sizes="(min-width: 1332px) 666px, (min-width: 1024px) 50vw, (min-width: 640px) 438px, 310px"
                 className={`object-contain transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${isNight ? "opacity-0" : "opacity-100"
                   }`}
               />
@@ -93,7 +93,7 @@ export function NightGlowSection() {
                 src="/images/night-glow/outrider-front-transparent.png"
                 alt="Front view of the silver Outrider watch"
                 fill
-                sizes="(min-width: 1024px) 666px, (min-width: 640px) 438px, 310px"
+                sizes="(min-width: 1332px) 666px, (min-width: 1024px) 50vw, (min-width: 640px) 438px, 310px"
                 className={`object-contain scale-[1.58] transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
                   isNight ? "opacity-100" : "opacity-0"
                   }`}
@@ -101,7 +101,7 @@ export function NightGlowSection() {
             </div>
 
             {/* Right Angled Profile */}
-            <div className="relative h-[220px] flex-1 max-w-[320px] sm:h-[340px] lg:h-[440px]">
+            <div className="relative hidden h-[220px] max-w-[320px] flex-1 md:block sm:h-[340px] lg:h-[440px]">
               <Image
                 src="/images/night-glow/watch-right.jpg"
                 alt="Right angled profile showing luminous watch indices"

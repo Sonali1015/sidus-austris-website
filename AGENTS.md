@@ -20,93 +20,80 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project Overview
 
-**Sidus Austris Website** (`sidus-austris-website`) is the marketing and showcase frontend for Sidus Austris ("Set By The Southern Sky"), an Australian timepiece brand.
+Sidus Austris is a responsive marketing and product showcase website for an Australian-inspired timepiece brand. The application presents the brand story, watch collections, product details, and customer support information.
 
-### Tech Stack
+## Technology
 
-- **Framework:** Next.js `16.5.0` (App Router, `cacheComponents: true`, `partialPrefetching: true`, Turbopack CSS loader via `@tailwindcss/turbopack`)
-- **UI Library:** React `19.3.1`
-- **Language:** TypeScript `^5` (`strict: true`, path alias `@/*` -> `./src/*`)
-- **Styling:** Tailwind CSS v4 (`4.3.3`) with `@theme inline` tokens in `src/app/globals.css`
-- **Fonts:** `Cormorant_Garamond` and `Poppins` via `next/font/google`
-- **Icons:** `lucide-react`
-- **Linting:** ESLint `^10` (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`)
+- **Framework:** Next.js 16.5 App Router with `cacheComponents` and `partialPrefetching`
+- **UI:** React 19.3
+- **Language:** TypeScript 5 with strict checking and the `@/*` path alias
+- **Styling:** Tailwind CSS 4; shared theme tokens are defined in `src/app/globals.css`
+- **Typography:** Cormorant Garamond and Poppins via `next/font/google`
+- **Icons:** Lucide React
+- **Quality tools:** ESLint 10 and TypeScript
 
----
-
-## Common Commands
-
-```bash
-npm run dev      # Start Next.js dev server on http://localhost:3000
-npm run build    # Production build
-npm run start    # Start production server
-npm run lint     # Run ESLint across the project
-npx tsc --noEmit # Type-check TypeScript without emitting files
-```
-
-Before concluding any code change, run `npm run lint` and `npx tsc --noEmit` (or `npm run build`) to verify there are no lint, type, or build errors.
-
----
-
-## Architecture & Directory Map
+## Project Structure
 
 ```text
 public/
-├── icons/                  # Brand marks and hero star icon
-└── images/                 # Static imagery (hero, nav, collection, night-glow, six-expressions)
+├── icons/                  # Brand marks and interface imagery
+└── images/                 # Page, collection, and product photography
 src/
-├── app/
-│   ├── globals.css         # Tailwind v4 import, @theme inline tokens, base styles, .no-scrollbar
-│   ├── layout.tsx          # RootLayout (LayoutProps<"/">), Google fonts, metadata
-│   └── page.tsx            # Homepage composition
+├── app/                    # App Router routes, root layout, and global styles
 ├── components/
-│   ├── home/               # Page sections rendered in src/app/page.tsx
-│   │   ├── HeroSection.tsx
-│   │   ├── BrandPurposeSection.tsx
-│   │   ├── NewCollectionSection.tsx
-│   │   ├── NightGlowSection.tsx
-│   │   ├── SixExpressionsSection.tsx
-│   │   ├── TestimonialsSection.tsx
-│   │   ├── ClosingStatementSection.tsx
-│   │   └── NewsletterSection.tsx
-│   ├── layout/             # Global chrome
-│   │   ├── Navbar.tsx
-│   │   └── Footer.tsx
-│   └── ui/                 # Reusable primitives
-│       ├── ArrowCircleButton.tsx
-│       ├── BrandLogo.tsx
-│       ├── CollectionWatchCard.tsx
-│       └── Container.tsx
-└── data/
-    └── home.ts             # Typed content arrays, nav/footer links, currencies, watches, testimonials
+│   ├── contact/            # Contact form
+│   ├── home/               # Homepage editorial and product sections
+│   ├── layout/             # Shared navigation and footer
+│   ├── products/           # Product showcase and details
+│   ├── shop/               # Shop catalog
+│   └── ui/                 # Shared primitives
+└── data/                   # Typed page, product, FAQ, and policy content
 ```
 
----
+### Routes
 
-## Engineering Conventions
+| Route | Purpose |
+| --- | --- |
+| `/` | Brand homepage |
+| `/about` | Brand story and craftsmanship |
+| `/shop` | Watch catalog |
+| `/products/[slug]` | Individual watch details |
+| `/contact` | Contact information and enquiry form |
+| `/faq` | Frequently asked questions |
+| `/privacy` | Privacy policy |
 
-1. **Follow Next.js 16 Patterns**
-   - Consult `node_modules/next/dist/docs/` before modifying Next.js configuration, routing, layouts, or metadata.
-   - Keep `RootLayout` typed with `LayoutProps<"/">`, and preserve `cacheComponents` / `partialPrefetching` compatibility in `next.config.ts`.
+## Development Commands
 
-2. **Server Components by Default**
-   - Author components as React Server Components unless browser state, DOM refs, effects, or event handlers are required.
-   - Currently, `"use client"` is used only in `Navbar.tsx`, `NightGlowSection.tsx`, `SixExpressionsSection.tsx`, and `NewsletterSection.tsx`.
+```bash
+npm install
+npm run dev
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run start
+```
 
-3. **Data & Content Separation**
-   - Keep structured copy, navigation links, collection items, watch expressions, and testimonials in `src/data/home.ts` using exported TypeScript interfaces (`CollectionWatch`, `ExpressionWatch`, `TestimonialItem`, `FooterLink`, `NavExploreItem`) and `SCREAMING_SNAKE_CASE` constants.
-   - Avoid hardcoding repeated item lists directly inside JSX.
+The development server is available at `http://localhost:3000` by default. Run focused lint checks for changed files during iteration, then run `npm run lint` and `npx tsc --noEmit` before completing code changes. If a repository-wide lint failure is unrelated to the change, report it rather than broadening the task.
 
-4. **Visual & Code Styling**
-   - Follow [STYLE.md](./STYLE.md) for all color tokens, typography scales, container widths, section spacing, interactive states, and component naming/export conventions.
-   - Prefer `@theme inline` Tailwind utilities (`bg-brand-gold`, `hover:bg-brand-gold-hover`, `text-brand-muted`, `bg-surface-card`, `bg-surface-newsletter`, `bg-surface-footer`, `outline-brand-gold`) over hardcoded hex values or ad-hoc CSS files.
+## Implementation Guidance
 
-5. **Accessibility & Media**
-   - Preserve semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) and heading hierarchy (`h1` in `HeroSection`, `h2` per major section).
-   - Provide `aria-label` / `aria-labelledby`, `aria-expanded`, `aria-pressed`, and `aria-selected` on interactive menus, toggles, and tabs.
-   - Ensure keyboard focus rings (`focus-visible:outline-2 ...`) are present on every interactive control, and support `Escape` + outside-click dismissal on dropdown menus.
-   - Use `next/image` with explicit `width`/`height` or `fill` + `sizes` inside a `relative` container. Mark purely decorative images/icons with `alt=""` and `aria-hidden="true"`.
-   - When adding or editing image paths in `src/data/home.ts`, ensure matching assets exist in `public/images/`.
+1. **Use current Next.js guidance.** Before changing Next.js routing, layouts, metadata, or configuration, consult the relevant guide in `node_modules/next/dist/docs/`. Preserve the existing root layout typing and Next.js configuration options unless the task specifically requires otherwise.
+2. **Prefer Server Components.** Add `"use client"` only for browser state, event handlers, effects, or other client-only behavior. Keep client boundaries as small as practical.
+3. **Keep content structured.** Reuse typed content modules in `src/data/` for repeated navigation, product, FAQ, and policy data rather than duplicating arrays in JSX.
+4. **Follow the design system.** Use [STYLE.md](./STYLE.md) for responsive layout, visual tokens, typography, and interaction patterns. Prefer existing theme utilities over one-off values when a matching token exists.
+5. **Preserve page scope.** Make focused changes to the requested route or component. Shared components can affect multiple routes; check their consumers before editing them.
+6. **Maintain accessibility.** Use semantic landmarks and heading order, meaningful labels, keyboard-operable controls, visible focus states, and descriptive image alternatives. Mark decorative media appropriately.
+7. **Use optimized media.** Use `next/image` with explicit dimensions or `fill` in a positioned container, and provide appropriate `sizes`. Confirm referenced assets exist under `public/`.
+8. **Validate changes.** Run the smallest relevant checks first, then lint and type-check the project. Build when the change affects routing, configuration, or production compilation.
 
-6. **Preserve Auto-Generated Blocks**
-   - Never remove or edit the `<!-- BEGIN:nextjs-agent-rules -->` or `<!-- BEGIN:nextjs-agent-upgrade -->` sections at the top of this file.
+## Code Conventions
+
+- Use named exports for reusable components and default exports for route modules.
+- Use PascalCase for component files and types, camelCase for functions and modules, and `SCREAMING_SNAKE_CASE` for shared data constants.
+- Preserve strict typing; prefer explicit interfaces and guards over unsafe casts.
+- Follow the repository's existing formatting and readable Tailwind class conventions.
+- Keep comments limited to non-obvious intent.
+
+## Generated Guidance
+
+The Next.js agent rules and upgrade reminder blocks at the top of this file are generated by the installed Next.js tooling. Do not remove or edit those blocks.

@@ -163,7 +163,7 @@ export function SixExpressionsSection() {
             <Link
               href={activeWatch.href}
               aria-label={`View ${activeWatch.name}`}
-              className="relative z-20 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B59B76] text-[] transition-colors hover:bg-[#b89f7a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="relative z-20 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B59B76] text-[white] transition-colors hover:bg-[#b89f7a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <ArrowUpRight
                 className="h-8 w-8 stroke-[1.5]"

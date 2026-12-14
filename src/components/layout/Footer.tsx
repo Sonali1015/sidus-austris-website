@@ -23,12 +23,12 @@ export function Footer() {
           </div>
 
           {/* Right: Explore & Support Link Columns */}
-          <div className="grid w-full grid-cols-[72px_minmax(0,1fr)] gap-5 md:mx-0 md:flex md:w-auto md:max-w-none md:gap-16 lg:gap-24">
+          <div className="grid w-full gap-8 text-center md:mx-0 md:flex md:w-auto md:max-w-none md:gap-16 md:text-left lg:gap-24">
             <div>
               <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/45 md:text-[14px]">
                 EXPLORE
               </h3>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 grid grid-cols-2 gap-x-0 gap-y-1 md:block md:space-y-1">
                 {FOOTER_EXPLORE_LINKS.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -46,22 +46,18 @@ export function Footer() {
               <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/45 md:text-[14px]">
                 SUPPORT
               </h3>
-              <div className="mt-4 grid grid-cols-3 gap-x-2 gap-y-2 md:gap-x-14 md:gap-y-2.5">
-                {FOOTER_SUPPORT_COLUMNS.map((column, colIdx) => (
-                  <ul key={colIdx} className="space-y-2">
-                    {column.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          href={link.href}
-                          className="whitespace-nowrap text-[11px] text-white/80 transition-colors hover:text-white md:text-[14px]"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-none md:grid-flow-col md:grid-rows-2 md:gap-x-14 md:gap-y-2.5">
+                {FOOTER_SUPPORT_COLUMNS.flat().map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="whitespace-nowrap text-[11px] text-white/80 transition-colors hover:text-white md:text-[14px]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>

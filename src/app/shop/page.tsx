@@ -67,8 +67,6 @@ export default function ShopPage() {
             </h2>
           </Container>
         </section>
-
-        <NewCollectionSection productLinks />
       </main>
 
       <Footer />

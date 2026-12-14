@@ -2,23 +2,40 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { PRODUCTS, STRAP_SIZES, type ProductItem } from "@/data/products";
 
 interface ProductShowcaseProps {
   product: ProductItem;
+  onProductChange: (product: ProductItem) => void;
 }
 
-export function ProductShowcase({ product }: ProductShowcaseProps) {
+export function ProductShowcase({
+  product,
+  onProductChange,
+}: ProductShowcaseProps) {
   const [isDay, setIsDay] = useState(true);
   const [strapSize, setStrapSize] =
     useState<(typeof STRAP_SIZES)[number]>("Standard");
   const [added, setAdded] = useState(false);
+
   const compositeShowcaseImage = isDay
     ? product.showcaseImages?.day
     : product.showcaseImages?.night;
   const hasCompositeShowcase = compositeShowcaseImage !== undefined;
+
+  const selectProduct = (nextProduct: ProductItem) => {
+    if (nextProduct.slug === product.slug) {
+      return;
+    }
+
+    onProductChange(nextProduct);
+    setAdded(false);
+  };
+
+  const toggleDayNight = () => {
+    setIsDay((prev) => !prev);
+  };
 
   const handleAddToCart = () => {
     setAdded(true);
@@ -36,7 +53,6 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
         alt=""
         fill
         priority
-        aria-hidden="true"
         sizes="100vw"
         className={`object-cover ${
           hasCompositeShowcase
@@ -50,7 +66,6 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
           alt=""
           fill
           priority
-          aria-hidden="true"
           sizes="100vw"
           className="object-cover object-center lg:hidden"
         />
@@ -63,7 +78,7 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
       />
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-gradient-to-t from-black/75 via-black/60 to-black/65 transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-gradient-to-t from-black/75 via-black/60 to-black/65 ${
           isDay ? "opacity-0" : "opacity-100"
         } ${hasCompositeShowcase ? "lg:hidden" : ""}`}
       />
@@ -76,7 +91,7 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
             <button
               type="button"
               aria-pressed={!isDay}
-              onClick={() => setIsDay((prev) => !prev)}
+              onClick={toggleDayNight}
               className="absolute left-0 top-0 z-20 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/55 px-3.5 py-1.5 text-[11px] font-normal text-white backdrop-blur-sm transition-colors hover:border-white/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold cursor-pointer"
             >
               <span
@@ -93,12 +108,16 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
               }`}
             >
               <Image
-                src={isDay ? product.heroImage : product.nightImage}
+                src={
+                  isDay
+                    ? product.heroImage
+                    : product.nightImage
+                }
                 alt={`${product.collection} ${product.name} timepiece`}
                 fill
                 priority
                 sizes="(min-width: 1024px) 384px, 288px"
-                className="object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.75)] transition-opacity duration-300"
+                className="object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.75)]"
               />
             </div>
           </div>
@@ -106,43 +125,47 @@ export function ProductShowcase({ product }: ProductShowcaseProps) {
           {/* Right Floating Black Details Card */}
           <div className="lg:col-span-6">
             <div className="bg-black p-8 shadow-[0_24px_60px_rgba(0,0,0,0.75)] lg:p-12">
-              <span className="inline-block border border-white/30 px-4 py-1 font-sans text-[12px] font-normal tracking-[0.04em] text-white/90">
-                {product.collection}
-              </span>
+              <div>
+                <span className="inline-block border border-white/30 px-4 py-1 font-sans text-[12px] font-normal tracking-[0.04em] text-white/90">
+                  {product.collection}
+                </span>
 
-              <h1 className="mt-5 font-serif text-[34px] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-white lg:text-[42px]">
-                {product.name}
-              </h1>
-              <p className="mt-1 font-sans text-[13px] font-light text-white/65">
-                {product.subtitle}
-              </p>
-
-              <p className="mt-5 font-sans text-[32px] font-medium tracking-[0.01em] text-white">
-                {product.price}
-              </p>
-
-              {/* Color Swatches */}
-              <div className="mt-6">
-                <p className="font-sans text-[12px] font-normal text-white/75">
-                  Color
+                <h1 className="mt-5 font-serif text-[34px] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-white lg:text-[42px]">
+                  {product.name}
+                </h1>
+                <p className="mt-1 font-sans text-[13px] font-light text-white/65">
+                  {product.subtitle}
                 </p>
-                <div className="mt-2.5 flex items-center gap-3">
-                  {PRODUCTS.map((item) => {
-                    const isActive = item.slug === product.slug;
-                    return (
-                      <Link
-                        key={item.slug}
-                        href={`/products/${item.slug}`}
-                        aria-label={`Select ${item.name} color`}
-                        aria-current={isActive ? "page" : undefined}
-                        style={{ backgroundColor: item.swatchColor }}
-                        className={`h-6 w-6 rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${isActive
-                          ? "ring-2 ring-white ring-offset-2 ring-offset-black"
-                          : "opacity-80 hover:opacity-100"
+
+                <p className="mt-5 font-sans text-[32px] font-medium tracking-[0.01em] text-white">
+                  {product.price}
+                </p>
+
+                {/* Color Swatches */}
+                <div className="mt-6">
+                  <p className="font-sans text-[12px] font-normal text-white/75">
+                    Color
+                  </p>
+                  <div className="mt-2.5 flex items-center gap-3">
+                    {PRODUCTS.map((item) => {
+                      const isActive = item.slug === product.slug;
+                      return (
+                        <button
+                          key={item.slug}
+                          type="button"
+                          aria-label={`Select ${item.name} color`}
+                          aria-pressed={isActive}
+                          onClick={() => selectProduct(item)}
+                          style={{ backgroundColor: item.swatchColor }}
+                          className={`h-6 w-6 rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold cursor-pointer ${
+                            isActive
+                              ? "ring-2 ring-white ring-offset-2 ring-offset-black"
+                              : "opacity-80 hover:opacity-100"
                           }`}
-                      />
-                    );
-                  })}
+                        />
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 

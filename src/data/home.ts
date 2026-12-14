@@ -44,14 +44,14 @@ export const NAV_EXPLORE_LINKS: NavExploreItem[] = [
   {
     label: "Outrider",
     cardTitle: "OUTRIDER",
-    href: "/#six-expressions",
+    href: "/shop",
     image: "/images/nav/explore-outrider.jpg",
     alt: "Outrider watch collection on dark stone",
   },
   {
     label: "Accessories",
     cardTitle: "ACCESSORIES",
-    href: "#six-expressions",
+    href: "/accessories",
     image: "/images/nav/explore-accessories.png",
     alt: "Sidus Austris watch accessories and bracelets",
   },
@@ -60,10 +60,10 @@ export const NAV_EXPLORE_LINKS: NavExploreItem[] = [
 export const NAV_SUPPORT_LINKS: FooterLink[] = [
   { label: "Contact Us", href: "/contact" },
   { label: "FAQs", href: "/faq" },
-  { label: "Returns", href: "#footer" },
-  { label: "Shipping", href: "#footer" },
-  { label: "Instructions", href: "#footer" },
-  { label: "Warranty", href: "#footer" },
+  { label: "Returns", href: "/returns" },
+  { label: "Shipping", href: "/shipping" },
+  { label: "Instructions", href: "/instructions" },
+  { label: "Warranty", href: "/warranty" },
 ];
 
 export const CURRENCIES = ["CAD/$", "AUD/$", "USD/$"] as const;
@@ -264,11 +264,11 @@ export const FOOTER_SUPPORT_COLUMNS: FooterLink[][] = [
     { label: "FAQs", href: "/faq" },
   ],
   [
-    { label: "Returns", href: "#footer" },
-    { label: "Shipping", href: "#footer" },
+    { label: "Returns", href: "/returns" },
+    { label: "Shipping", href: "/shipping" },
   ],
   [
-    { label: "Instructions", href: "#footer" },
-    { label: "Warranty", href: "#footer" },
+    { label: "Instructions", href: "/instructions" },
+    { label: "Warranty", href: "/warranty" },
   ],
 ];

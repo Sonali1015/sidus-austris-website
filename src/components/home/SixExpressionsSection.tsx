@@ -59,8 +59,9 @@ export function SixExpressionsSection() {
           priority={idx === 0}
           aria-hidden="true"
           sizes="100vw"
-          className={`object-cover object-center transition-opacity duration-700 ${idx === activeIndex ? "opacity-100" : "opacity-0"
-            }`}
+          className={`object-cover object-center transition-opacity duration-700 ${
+            idx === activeIndex ? "opacity-100" : "opacity-0"
+          }`}
         />
       ))}
       <div
@@ -69,7 +70,7 @@ export function SixExpressionsSection() {
       />
 
       <Container className="relative z-10 min-h-[100svh] lg:hidden">
-        <div className="relative min-h-[100svh] pt-16">
+        <div className="relative flex min-h-[100svh] flex-col pt-16 pb-8">
           <p className="absolute top-8 right-0 font-sans text-[14px] font-light tracking-[0.06em] text-white">
             {activeWatch.indexLabel}
           </p>
@@ -86,7 +87,7 @@ export function SixExpressionsSection() {
             </p>
           </div>
 
-          <div className="relative mx-auto mt-5 h-[280px] w-[230px]">
+          <div className="relative mx-auto mt-5 h-[280px] max-h-[calc(100svh_-_440px)] w-[230px]">
             {activeViews.map((viewSrc, idx) => (
               <Image
                 key={`${activeWatch.id}-mobile-${viewSrc}`}
@@ -106,7 +107,7 @@ export function SixExpressionsSection() {
           <div
             role="group"
             aria-label="Expression controls"
-            className="absolute top-[520px] left-4 z-20"
+            className="absolute top-[min(520px,calc(100svh_-_227px))] left-4 z-20"
           >
             <div role="tablist" aria-label="Selected timepiece expression">
               <button
@@ -151,20 +152,25 @@ export function SixExpressionsSection() {
             </button>
           </div>
 
-          <Link
-            href={activeWatch.href}
-            aria-label={`View ${activeWatch.name}`}
-            className="absolute top-[480px] right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#061322] transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <ArrowUpRight className="h-8 w-8 stroke-[1.5]" aria-hidden="true" />
-          </Link>
+          <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+            <Link
+              href="/shop"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/70 bg-black/25 px-5 font-sans text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#061322] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76]"
+            >
+              Explore Collection
+            </Link>
 
-          <Link
-            href="/shop"
-            className="absolute right-4 bottom-16 z-20 inline-flex min-h-11 items-center justify-center font-sans text-[14px] font-semibold text-white underline underline-offset-4 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76]"
-          >
-            Explore Collection
-          </Link>
+            <Link
+              href={activeWatch.href}
+              aria-label={`View ${activeWatch.name}`}
+              className="relative z-20 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B59B76] text-[] transition-colors hover:bg-[#b89f7a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <ArrowUpRight
+                className="h-8 w-8 stroke-[1.5]"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
       </Container>
 
@@ -214,10 +220,11 @@ export function SixExpressionsSection() {
                   aria-selected={isSelected}
                   aria-label={`${watch.indexLabel} ${watch.name}`}
                   onClick={() => handleSelectExpression(idx)}
-                  className={`relative flex h-[56px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76] cursor-pointer sm:h-[68px] sm:w-[68px] lg:h-[108px] lg:w-[108px] ${isSelected
-                    ? "border border-white/60 bg-white/10 shadow-lg backdrop-blur-sm"
-                    : "border border-transparent opacity-80 hover:opacity-100 hover:bg-white/5"
-                    }`}
+                  className={`relative flex h-[56px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76] cursor-pointer sm:h-[68px] sm:w-[68px] lg:h-[108px] lg:w-[108px] ${
+                    isSelected
+                      ? "border border-white/60 bg-white/10 shadow-lg backdrop-blur-sm"
+                      : "border border-transparent opacity-80 hover:opacity-100 hover:bg-white/5"
+                  }`}
                 >
                   <Image
                     src={watch.image}
@@ -261,8 +268,9 @@ export function SixExpressionsSection() {
                   height={480}
                   aria-hidden={idx !== 0}
                   sizes="(min-width: 1024px) 384px, 288px"
-                  className={`absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.75)] transition-opacity duration-700 ${idx === viewIndex ? "opacity-100" : "opacity-0"
-                    }`}
+                  className={`absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_48px_rgba(0,0,0,0.75)] transition-opacity duration-700 ${
+                    idx === viewIndex ? "opacity-100" : "opacity-0"
+                  }`}
                 />
               ))}
             </div>

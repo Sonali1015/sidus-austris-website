@@ -39,7 +39,7 @@ export function NightGlowSection() {
             {/* Left Angled Profile */}
             <div className="relative hidden h-[220px] max-w-[320px] flex-1 md:block sm:h-[340px] lg:h-[440px]">
               <Image
-                src="/images/night-glow/watch-left.jpg"
+                src="/images/night-glow/watch-left-cutout.png"
                 alt="Left angled profile showing luminous watch indices"
                 fill
                 sizes="(min-width: 1024px) 285px, 25vw"
@@ -48,7 +48,7 @@ export function NightGlowSection() {
                 }`}
               />
               <Image
-                src="/images/night-glow/outrider-angle-right.png"
+                src="/images/night-glow/outrider-angle-right-cutout.png"
                 alt="Left angled view of the silver Outrider watch"
                 fill
                 sizes="(min-width: 1024px) 285px, 25vw"
@@ -82,7 +82,7 @@ export function NightGlowSection() {
               </button>
 
               <Image
-                src="/images/night-glow/watch-center-night.jpg"
+                src="/images/night-glow/watch-center-night.png"
                 alt="Front view of Sidus Austris watch showing glowing cyan night lume"
                 fill
                 sizes="(min-width: 1332px) 666px, (min-width: 1024px) 50vw, (min-width: 640px) 438px, 310px"
@@ -103,7 +103,7 @@ export function NightGlowSection() {
             {/* Right Angled Profile */}
             <div className="relative hidden h-[220px] max-w-[320px] flex-1 md:block sm:h-[340px] lg:h-[440px]">
               <Image
-                src="/images/night-glow/watch-right.jpg"
+                src="/images/night-glow/watch-right-cutout.png"
                 alt="Right angled profile showing luminous watch indices"
                 fill
                 sizes="(min-width: 1024px) 285px, 25vw"
@@ -112,7 +112,7 @@ export function NightGlowSection() {
                 }`}
               />
               <Image
-                src="/images/night-glow/outrider-angle-left.png"
+                src="/images/night-glow/outrider-angle-left-cutout.png"
                 alt="Right angled view of the silver Outrider watch"
                 fill
                 sizes="(min-width: 1024px) 285px, 25vw"

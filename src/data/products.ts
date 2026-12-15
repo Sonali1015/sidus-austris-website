@@ -21,6 +21,7 @@ export interface ProductItem {
   };
   lifestyleBanner: string;
   galleryImages: [string, string, string];
+  additionalGalleryImages?: [string, string];
   editorialStatement: string;
   galleryCaption: string;
   specs: ProductSpecRow[];
@@ -80,6 +81,10 @@ export const PRODUCTS: ProductItem[] = [
       "/images/products/southern-ocean-splash.jpg",
       "/images/products/southern-ocean-wrist.jpg",
     ],
+    additionalGalleryImages: [
+      "/images/products/southern-ocean-gallery-blue-1.jpg",
+      "/images/products/southern-ocean-gallery-blue-2.jpg",
+    ],
     editorialStatement:
       "INSPIRED BY THE VAST SOUTHERN OCEAN, THIS TIMEPIECE CAPTURES THE BEAUTY OF ENDLESS BLUE HORIZONS WITH PRECISION, ELEGANCE, AND A SPIRIT OF ADVENTURE.",
     galleryCaption:
@@ -111,6 +116,10 @@ export const PRODUCTS: ProductItem[] = [
       "/images/collection/midnight-meridian-hover.jpg",
       "/images/collection/midnight-meridian.jpg",
       "/images/six-expressions/watch-midnight-meridian-left.png",
+    ],
+    additionalGalleryImages: [
+      "/images/products/midnight-meridian-gallery-1.jpg",
+      "/images/products/midnight-meridian-gallery-2.jpg",
     ],
     editorialStatement:
       "SET BY THE SOUTHERN NIGHT SKY, MIDNIGHT MERIDIAN UNITES UNDERSTATED MONOCHROME DEPTH WITH ENDURING MECHANICAL PRECISION.",
@@ -144,6 +153,10 @@ export const PRODUCTS: ProductItem[] = [
       "/images/collection/outback.jpg",
       "/images/six-expressions/watch-outback-left.png",
     ],
+    additionalGalleryImages: [
+      "/images/products/outback-gallery-1.jpg",
+      "/images/products/outback-gallery-2.jpg",
+    ],
     editorialStatement:
       "INSPIRED BY ENDLESS RED HORIZONS, OUTBACK EMBODIES WARMTH, RESILIENCE, AND THE SPIRIT OF EXPLORATION.",
     galleryCaption:
@@ -175,6 +188,10 @@ export const PRODUCTS: ProductItem[] = [
       "/images/collection/coastal-sand-hover.jpg",
       "/images/collection/coastal-sand.jpg",
       "/images/six-expressions/watch-coastal-sand-left.png",
+    ],
+    additionalGalleryImages: [
+      "/images/products/coastal-sand-gallery-1.jpg",
+      "/images/products/coastal-sand-gallery-2.jpg",
     ],
     editorialStatement:
       "INSPIRED BY SUNLIT SHORES, COASTAL SAND BRINGS WARMTH, BALANCE, AND REFINED SIMPLICITY TO EVERY MOMENT.",
@@ -208,6 +225,10 @@ export const PRODUCTS: ProductItem[] = [
       "/images/collection/reef.jpg",
       "/images/six-expressions/watch-reef-left.png",
     ],
+    additionalGalleryImages: [
+      "/images/products/reef-gallery-1.jpg",
+      "/images/products/reef-gallery-2.jpg",
+    ],
     editorialStatement:
       "INSPIRED BY LUMINOUS CORAL WATERS, REEF CAPTURES VIBRANT DEPTH WITH PRECISION ENGINEERING.",
     galleryCaption:
@@ -239,6 +260,10 @@ export const PRODUCTS: ProductItem[] = [
       "/images/collection/alpine-frost-hover.jpg",
       "/images/collection/alpine-frost.jpg",
       "/images/six-expressions/watch-aurora-left.png",
+    ],
+    additionalGalleryImages: [
+      "/images/products/aurora-gallery-1.jpg",
+      "/images/products/aurora-gallery-2.jpg",
     ],
     editorialStatement:
       "INSPIRED BY THE SOUTHERN LIGHTS, AURORA UNITES RARE ATMOSPHERIC COLOR WITH TIMELESS MECHANICAL CRAFT.",

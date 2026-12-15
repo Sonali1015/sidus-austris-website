@@ -26,6 +26,10 @@ export function ProductPageContent({
       alt: `${product.name} worn on wrist`,
     },
     { src: product.galleryImages[1], alt: `${product.name} detail view 2` },
+    ...(product.additionalGalleryImages?.map((src, idx) => ({
+      src,
+      alt: `${product.name} lifestyle view ${idx + 1}`,
+    })) ?? []),
   ];
 
   return (
@@ -61,11 +65,15 @@ export function ProductPageContent({
         aria-label="Timepiece gallery"
         className="w-full bg-black pb-20 lg:pb-24"
       >
-        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+        <div
+          className="no-scrollbar flex w-full snap-x snap-mandatory gap-4 overflow-x-auto px-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          tabIndex={0}
+          aria-label={`${product.name} image gallery. Scroll horizontally to view more images.`}
+        >
           {galleryImages.map(({ src, alt }, idx) => (
             <div
               key={idx}
-              className="relative aspect-[4/5] w-full overflow-hidden bg-surface-card"
+              className="relative aspect-[4/5] w-[85vw] shrink-0 snap-start overflow-hidden bg-surface-card md:w-[calc((100%-32px)/3)]"
             >
               <Image
                 src={src}

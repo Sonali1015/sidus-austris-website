@@ -18,6 +18,12 @@ export function SixExpressionsSection() {
     ? activeWatch.views
     : [activeWatch.image];
   const viewCount = activeViews.length;
+  const mobileExpressions = [-1, 0, 1].map((offset) => {
+    const index =
+      (activeIndex + offset + SIX_EXPRESSIONS.length) % SIX_EXPRESSIONS.length;
+
+    return { watch: SIX_EXPRESSIONS[index], index };
+  });
 
   useEffect(() => {
     if (viewCount <= 1) return;
@@ -75,19 +81,31 @@ export function SixExpressionsSection() {
             {activeWatch.indexLabel}
           </p>
 
-          <h2 className="font-serif text-[28px] font-semibold uppercase leading-[1.25] tracking-[0.01em] text-white">
-            SIX EXPRESSIONS.
-            <br />
-            ONE VISION.
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-serif text-[28px] font-semibold uppercase leading-[1.25] tracking-[0.01em] text-white">
+              SIX EXPRESSIONS.
+              <br />
+              ONE VISION.
+            </h2>
+            <Link
+              href={activeWatch.href}
+              aria-label={`View ${activeWatch.name}`}
+              className="relative z-20 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B59B76] text-[white] transition-colors hover:bg-[#b89f7a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <ArrowUpRight
+                className="h-8 w-8 stroke-[1.5]"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
 
-          <div className="relative -mx-4 mt-4 flex h-[38px] w-[171px] items-center bg-[#b89f7a] px-5">
+          <div className="relative -mx-4 mt-3 flex h-[38px] w-[171px] items-center bg-[#000000] px-5">
             <p className="font-serif text-[16px] font-medium text-white">
               {activeWatch.name}
             </p>
           </div>
 
-          <div className="relative mx-auto mt-5 h-[280px] max-h-[calc(100svh_-_440px)] w-[230px]">
+          <div className="relative mx-auto mt-3 h-[256px] max-h-[calc(100svh_-_464px)] w-[230px]">
             {activeViews.map((viewSrc, idx) => (
               <Image
                 key={`${activeWatch.id}-mobile-${viewSrc}`}
@@ -107,25 +125,42 @@ export function SixExpressionsSection() {
           <div
             role="group"
             aria-label="Expression controls"
-            className="absolute top-[min(520px,calc(100svh_-_227px))] left-4 z-20"
+            className="absolute top-[min(520px,calc(100svh_-_227px))] right-0 left-0 z-20 py-3"
           >
-            <div role="tablist" aria-label="Selected timepiece expression">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-label={`${activeWatch.indexLabel} ${activeWatch.name}`}
-                onClick={() => handleSelectExpression(activeIndex)}
-                className="flex h-[108px] w-[108px] cursor-pointer items-center justify-center border border-white/80 bg-white/5 backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76]"
-              >
-                <Image
-                  src={activeWatch.image}
-                  alt=""
-                  width={84}
-                  height={96}
-                  className="h-[90px] w-auto object-contain"
-                />
-              </button>
+            <div
+              role="tablist"
+              aria-label="Selected timepiece expression"
+              className="flex items-center justify-center gap-1"
+            >
+              {mobileExpressions.map(({ watch, index }) => {
+                const isSelected = index === activeIndex;
+
+                return (
+                  <button
+                    key={watch.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={`${watch.indexLabel} ${watch.name}`}
+                    onClick={() => handleSelectExpression(index)}
+                    className={`flex shrink-0 cursor-pointer items-center justify-center transition-all duration-300 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76] ${
+                      isSelected
+                        ? "h-[116px] w-[80px] border border-white/80 bg-white/10 backdrop-blur-sm"
+                        : "h-[92px] w-[56px] border border-white/30 bg-white/5 opacity-45 backdrop-blur-sm"
+                    }`}
+                  >
+                    <Image
+                      src={watch.image}
+                      alt=""
+                      width={84}
+                      height={96}
+                      className={`w-auto object-contain transition-all duration-300 ${
+                        isSelected ? "h-[100px]" : "h-[82px]"
+                      } ${isSelected ? "" : "scale-90 blur-[1px]"}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
             <button
               type="button"
@@ -136,7 +171,7 @@ export function SixExpressionsSection() {
                 ].name
               }`}
               onClick={handlePreviousExpression}
-              className="absolute top-1/2 -left-5 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/35 text-white backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76]"
+              className="absolute top-1/2 left-0 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/35 text-white backdrop-blur-sm focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76]"
             >
               <ChevronLeft className="h-6 w-6" aria-hidden="true" />
             </button>
@@ -146,7 +181,7 @@ export function SixExpressionsSection() {
                 SIX_EXPRESSIONS[(activeIndex + 1) % SIX_EXPRESSIONS.length].name
               }`}
               onClick={handleNextExpression}
-              className="absolute top-1/2 -right-5 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/35 text-white backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76]"
+              className="absolute top-1/2 right-0 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/35 text-white backdrop-blur-sm focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B59B76]"
             >
               <ChevronRight className="h-6 w-6" aria-hidden="true" />
             </button>
@@ -155,20 +190,9 @@ export function SixExpressionsSection() {
           <div className="mt-auto flex items-center justify-between gap-4 pt-6">
             <Link
               href="/shop"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/70 bg-black/25 px-5 font-sans text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#061322] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76]"
+              className="flex min-h-12 w-full items-center justify-center rounded-full border border-white/70 bg-black/25 px-5 font-sans text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#061322] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59B76]"
             >
               Explore Collection
-            </Link>
-
-            <Link
-              href={activeWatch.href}
-              aria-label={`View ${activeWatch.name}`}
-              className="relative z-20 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B59B76] text-[white] transition-colors hover:bg-[#b89f7a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <ArrowUpRight
-                className="h-8 w-8 stroke-[1.5]"
-                aria-hidden="true"
-              />
             </Link>
           </div>
         </div>
